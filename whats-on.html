@@ -432,7 +432,7 @@ footer a{color:#fff}
   <div class="eyebrow">Across all our pubs</div>
   <h1>What's Happening<br>This Month</h1>
   <p>Events, special occasions and reasons to get together at Country Inns.</p>
-  <div class="month-pill" id="month-label">November 2026</div>
+  <div class="month-pill" id="month-label">December 2026</div>
 </header>
 
 <main class="container">
@@ -444,7 +444,7 @@ footer a{color:#fff}
 
   <!-- CURRENT MONTH EVENTS -->
   <section class="month-section" aria-label="Events this month">
-    <h2 class="month-heading" id="current-heading">November 2026 Events</h2>
+    <h2 class="month-heading" id="current-heading">December 2026 Events</h2>
     <p class="month-description">What's happening across Country Inns this month.</p>
     <div class="pub-filter">
       <label for="monthly-pub-filter">Show events at:</label>
@@ -598,67 +598,6 @@ footer a{color:#fff}
   <div id="event-source" hidden>
 
     <!-- NOVEMBER 2026 -->
-
-    <!-- THE WOOLPACK - QUIZ NIGHT -->
-    <article class="event-card" data-date="2026-11-24" data-pub="woolpack">
-      <img class="poster-image" src="Events/Woolpack-November-Quiz.png"
-           alt="Quiz Night at The Woolpack"
-           loading="lazy">
-
-      <div class="event-body">
-        <span class="event-date">Tuesday 24 November · 7pm</span>
-
-        <h3>Quiz Night</h3>
-
-        <p class="event-pub">The Woolpack · Sopley</p>
-
-        <p>Join us for Quiz Night at The Woolpack. Starts at 7pm and entry is £2 per person.</p>
-          <div class="event-actions">
-      <a class="btn"
-         href="https://www.thewoolpacksopley.co.uk/food/#_restaurant_form"
-         target="_blank"
-         rel="noopener">
-        Book Online
-      </a>
-
-      <a class="btn btn-secondary" href="tel:01425672252">
-        Call to Book · 01425 672252
-      </a>
-    </div>  
-      </div>
-    </article>
-
-    <!-- THE LAMB INN - CHARITY PUB QUIZ NIGHT -->
-    <article class="event-card" data-date="2026-11-26" data-pub="lamb-inn">
-      <img class="poster-image" src="Events/Lamb-Music Quiz 26th November 2026.jpeg"
-           alt="Charity Pub Quiz Night at The Lamb Inn on Thursday 26 November from 7pm"
-           loading="lazy">
-
-      <div class="event-body">
-        <span class="event-date">Thursday 26 November · From 7pm</span>
-
-        <h3>Charity Pub Quiz Night</h3>
-
-        <p class="event-pub">The Lamb Inn · Nomansland</p>
-
-        <p>Join us for a pub quiz night raising money for The New Forest Trust. There are prizes to be won, so gather your team and come along for a great night of quizzing, drinks and food.</p>
-
-        <p><strong>£3 per person.</strong> Teams of up to 6 players.</p>
-
-        <div class="event-actions">
-          <a class="btn"
-             href="https://www.thelambnomansland.co.uk/food/#restaurant_form"
-             target="_blank"
-             rel="noopener">
-            Book Online
-          </a>
-
-          <a class="btn btn-secondary" href="tel:01794331331">
-            Call to Book · 01794 331331
-          </a>
-        </div>
-      </div>
-    </article>
 
     <!-- DECEMBER 2026 -->
 
@@ -875,8 +814,14 @@ footer a{color:#fff}
 
   var now = new Date();
 
-  var currentYear = now.getFullYear();
-  var currentMonth = now.getMonth();
+  // In late November 2026, move the page forward to December events.
+  var displayDate = new Date(now.getFullYear(), now.getMonth(), 1);
+  if(now.getFullYear() === 2026 && now.getMonth() === 10){
+    displayDate = new Date(2026, 11, 1);
+  }
+
+  var currentYear = displayDate.getFullYear();
+  var currentMonth = displayDate.getMonth();
 
   var nextMonthDate = new Date(currentYear, currentMonth + 1, 1);
   var nextYear = nextMonthDate.getFullYear();
@@ -899,7 +844,7 @@ footer a{color:#fff}
     year:"numeric"
   };
 
-  var currentMonthName = now.toLocaleDateString("en-GB", monthOptions);
+  var currentMonthName = displayDate.toLocaleDateString("en-GB", monthOptions);
   var nextMonthName = nextMonthDate.toLocaleDateString("en-GB", monthOptions);
 
   monthLabel.textContent = currentMonthName;
@@ -947,6 +892,9 @@ footer a{color:#fff}
     }
 
   });
+
+  // Only show the next-month preview when events have been added for it.
+  nextSection.hidden = nextCount === 0;
 
   var monthlyFilter = document.getElementById("monthly-pub-filter");
   var weeklyFilter = document.getElementById("weekly-pub-filter");
