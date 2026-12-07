@@ -1,338 +1,853 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Find Our Nearest Pub | Country Inns</title>
-  <!-- Google Analytics 4 - Country Inns App -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V9LK207TCB"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'G-V9LK207TCB');
-  </script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2d5016">
+<meta name="description" content="Find your nearest Country Inns pub across the New Forest and Hampshire. Explore the map, get directions, call or book a table.">
+<title>Find Your Nearest Pub | Country Inns</title>
+
+<!-- Google Analytics 4 - Country Inns App -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V9LK207TCB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', 'G-V9LK207TCB');
+</script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
-html, body {
+:root {
+  --green: #2d5016;
+  --green-dark: #203b12;
+  --green-light: #416b2b;
+  --cream: #f6f2e8;
+  --gold: #c5a365;
+  --ink: #263026;
+  --muted: #667064;
+  --white: #fff;
+  --shadow: 0 8px 24px rgba(20, 35, 17, .16);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
   margin: 0;
-  padding: 0;
-  height: 100%;
-  font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(180deg, #2e472e, #1e2b1e);
-  color: #f4f4f4;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f1f3ed;
+  color: var(--ink);
 }
 
-/* HEADER */
-header {
-  padding: 1.5rem;
-  background: rgba(46, 71, 46, 0.92);
-  text-align: center;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+a, button {
+  touch-action: manipulation;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 2rem;
-  color: #e6d8b5;
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 
-/* LOCATION BUTTON */
-.loc-btn{
-  background:#2e7d32;
-  color:#fff;
-  border:none;
-  padding:12px 20px;
-  border-radius:8px;
-  font-size:1rem;
-  margin:10px auto;
-  display:block;
-  cursor:pointer; /* ✅ HAND CURSOR */
-  transition:0.2s;
-}
-
-.loc-btn:hover{
-  background:#3fae45;
-  transform:scale(1.03);
-}
-
-/* LAYOUT */
-.container {
-  display: flex;
-  flex-direction: row;
-  height: calc(100vh - 140px);
-  margin: 1rem;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 6px 14px rgba(0,0,0,0.5);
-}
-
-#sidebar {
-  width: 320px;
-  overflow-y: auto;
-  padding: 15px;
-  background: #3c5a3c;
-}
-
-#map {
-  flex: 1;
-}
-
-/* PUB LIST */
-.pub-item {
-  cursor: pointer;
-  margin-bottom: 10px;
-  padding: 10px;
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 2000;
+  padding: 10px 14px;
+  background: #fff;
+  color: var(--green);
   border-radius: 8px;
-  background: #4f7c4f;
-  font-weight: bold;
-  transition:0.2s;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px;
+  background: var(--green);
+  color: #fff;
+}
+
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.top-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.top-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+}
+
+.top-links a:hover {
+  background: rgba(255,255,255,.12);
+}
+
+.hero {
+  padding: 28px 20px 25px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+}
+
+.hero .eyebrow {
+  color: #e5d5ad;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-size: .76rem;
+  font-weight: 800;
+}
+
+.hero h1 {
+  margin: 9px 0 8px;
+  font-size: clamp(1.8rem, 5vw, 2.65rem);
+  line-height: 1.12;
+}
+
+.hero p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: rgba(255,255,255,.91);
+  line-height: 1.55;
+}
+
+main {
+  width: min(100% - 32px, 1280px);
+  margin: 22px auto 0;
+}
+
+.location-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 17px 20px;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 1px solid #e1e7dc;
+  border-radius: var(--radius);
+  box-shadow: 0 3px 12px rgba(25,40,20,.06);
+}
+
+.location-copy {
+  flex: 1 1 300px;
+}
+
+.location-copy h2 {
+  margin: 0 0 5px;
+  color: var(--green);
+  font-size: 1.12rem;
+}
+
+.location-copy p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: .92rem;
+}
+
+.loc-btn {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 19px;
+  background: var(--green);
+  color: #fff;
+  font-size: .98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.loc-btn:hover {
+  background: var(--green-light);
+  transform: translateY(-1px);
+}
+
+.loc-btn:disabled {
+  opacity: .7;
+  cursor: wait;
+  transform: none;
+}
+
+.location-status {
+  display: none;
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f6f2e8;
+  color: #4c5547;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.location-status.visible {
+  display: block;
+}
+
+.location-status.error {
+  background: #fff0ed;
+  color: #8a2e22;
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+  min-height: 590px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.sidebar {
+  min-width: 0;
+  padding: 18px;
+  overflow-y: auto;
+  background: #f8f8f4;
+  border-right: 1px solid #e1e7dc;
+}
+
+.sidebar h2 {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 1.15rem;
+}
+
+.sidebar-section + .sidebar-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #dfe5d9;
+}
+
+.sidebar-intro {
+  margin: -4px 0 12px;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+.pub-list {
+  display: grid;
+  gap: 8px;
+}
+
+.pub-item {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #e0e7da;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--green);
+  text-align: left;
+  font-size: .94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
 }
 
 .pub-item:hover {
-  background: #66a066;
-  transform: scale(1.02);
+  background: var(--cream);
+  border-color: #c9d4bf;
+  transform: translateX(2px);
 }
 
-/* CARD */
-.pub-card{
-  background:#fff;
-  color:#333;
-  padding:12px;
-  margin-bottom:10px;
-  border-radius:8px;
-  box-shadow:0 2px 4px rgba(0,0,0,0.15);
+#nearest-list {
+  display: grid;
+  gap: 10px;
 }
 
-/* BADGES */
-.badge{
-  display:inline-block;
-  padding:4px 8px;
-  border-radius:6px;
-  font-size:0.75rem;
-  font-weight:bold;
-  margin-bottom:6px;
+.nearest-placeholder {
+  padding: 14px;
+  border: 1px dashed #cbd5c4;
+  border-radius: 10px;
+  color: var(--muted);
+  background: #fff;
+  font-size: .9rem;
+  line-height: 1.5;
 }
 
-.green{ background:#d1fae5; color:#065f46; }
-.yellow{ background:#fef3c7; color:#92400e; }
-.red{ background:#fee2e2; color:#991b1b; }
-
-/* ACTION LINKS */
-.pub-actions a{
-  margin-right:10px;
-  font-size:0.85rem;
-  text-decoration:none;
-  color:#2e7d32;
-  font-weight:bold;
+.pub-card {
+  padding: 13px;
+  border: 1px solid #e4e8df;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
 }
 
-/* BACK BUTTON (FIXED BIG + CENTERED) */
-.buttons{
-  text-align:center;
-  margin: 25px 0 40px;
+.pub-card strong {
+  display: block;
+  margin: 2px 0 6px;
+  color: var(--green);
+  line-height: 1.35;
 }
 
-.buttons a{
-  display:inline-block;
-  background:#4f7c4f;
-  color:#fff;
-  text-decoration:none;
-  padding:14px 28px;
-  border-radius:10px;
-  font-weight:bold;
-  font-size:1.1rem;
-  transition:0.2s;
-  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+.pub-card p {
+  margin: 0 0 10px;
+  color: #596255;
+  font-size: .87rem;
+  line-height: 1.45;
 }
 
-.buttons a:hover{
-  background:#66a066;
-  transform:scale(1.05);
+.badge {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 800;
 }
 
-/* MOBILE */
-@media (max-width: 768px) {
-  .container {
-    flex-direction: column;
+.badge.green {
+  background: #dff3e7;
+  color: #17613c;
+}
+
+.badge.yellow {
+  background: #fff1c9;
+  color: #80570b;
+}
+
+.badge.red {
+  background: #fce5e1;
+  color: #96382c;
+}
+
+.pub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 13px;
+}
+
+.pub-actions a {
+  color: var(--green);
+  font-size: .84rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.pub-actions a:hover {
+  text-decoration: underline;
+}
+
+.estimate-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.45;
+}
+
+.map-wrap {
+  position: relative;
+  min-width: 0;
+  min-height: 590px;
+  background: #e6e9e2;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  min-height: 590px;
+  z-index: 1;
+}
+
+.leaflet-popup-content {
+  line-height: 1.5;
+}
+
+.leaflet-popup-content a {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.bottom-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 30px;
+}
+
+.bottom-actions a {
+  display: inline-block;
+  padding: 12px 19px;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  text-align: center;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.bottom-actions a:hover {
+  background: var(--green-light);
+  transform: translateY(-1px);
+}
+
+.bottom-actions a.secondary {
+  background: #fff;
+  color: var(--green);
+  border: 1px solid #cbd6c3;
+}
+
+.bottom-actions a.secondary:hover {
+  background: var(--cream);
+}
+
+footer {
+  padding: 19px 16px calc(19px + env(safe-area-inset-bottom));
+  background: #263a20;
+  color: rgba(255,255,255,.9);
+  text-align: center;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+footer a {
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  main {
+    width: min(100% - 22px, 700px);
+    margin-top: 13px;
   }
-  #sidebar {
-    width: 100%;
-    height: 50%;
+
+  .map-layout {
+    grid-template-columns: 1fr;
+    min-height: 0;
   }
+
+  .sidebar {
+    max-height: none;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid #e1e7dc;
+  }
+
+  .map-wrap,
   #map {
-    height: 50%;
+    min-height: 390px;
+    height: 52vh;
+    max-height: 560px;
+  }
+
+  .pub-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #nearest-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar {
+    padding: 12px 14px;
+  }
+
+  .top-links {
+    gap: 6px;
+  }
+
+  .top-links a {
+    padding: 7px 9px;
+    font-size: .78rem;
+  }
+
+  .hero {
+    padding: 24px 16px 22px;
+  }
+
+  .location-panel {
+    padding: 15px;
+  }
+
+  .loc-btn {
+    width: 100%;
+  }
+
+  .pub-list,
+  #nearest-list {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 15px;
+  }
+
+  .map-wrap,
+  #map {
+    height: 48vh;
+    min-height: 330px;
+  }
+
+  .bottom-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-actions a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 </style>
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to map and pub list</a>
 
-<header>
-<h1>Find Your Nearest Country Inns Pub</h1>
+<div class="topbar">
+  <a class="brand" href="home.html">COUNTRY INNS</a>
+  <nav class="top-links" aria-label="Main links">
+    <a href="discover-pubs.html">Discover Our Pubs</a>
+    <a href="home.html">Home</a>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="eyebrow">Eight pubs · One warm welcome</div>
+  <h1>Find Your Nearest Country Inns Pub</h1>
+  <p>Explore all eight of our pubs across the New Forest and Hampshire. Choose a pub on the list or use your location to see which is closest to you.</p>
 </header>
 
-<button onclick="getLocation()" class="loc-btn">📍 Use My Location</button>
+<main id="main-content">
+  <section class="location-panel" aria-labelledby="location-heading">
+    <div class="location-copy">
+      <h2 id="location-heading">Where are you?</h2>
+      <p>Your location is only used to calculate which pubs are nearest. You can browse the map without sharing it.</p>
+    </div>
+    <button type="button" class="loc-btn" id="location-button" onclick="getLocation()">📍 Use My Location</button>
+    <p class="location-status" id="location-status" role="status" aria-live="polite"></p>
+  </section>
 
-<div class="container">
+  <section class="map-layout" aria-label="Country Inns pub map and list">
+    <aside class="sidebar">
+      <section class="sidebar-section" aria-labelledby="pubs-heading">
+        <h2 id="pubs-heading">All Our Pubs</h2>
+        <p class="sidebar-intro">Choose a pub to see its position on the map.</p>
+        <div class="pub-list" id="pub-list"></div>
+      </section>
 
-<div id="sidebar">
-<h2>Pubs</h2>
-<div id="pub-list"></div>
+      <section class="sidebar-section" aria-labelledby="nearest-heading">
+        <h2 id="nearest-heading">Nearest to You</h2>
+        <p class="sidebar-intro">Allow location access to see the pubs listed by distance.</p>
+        <div id="nearest-list">
+          <div class="nearest-placeholder">Press <strong>Use My Location</strong> above to calculate which Country Inns pubs are nearest to you. You can still explore every pub using the map and list.</div>
+        </div>
+        <p class="estimate-note">Driving times are rough estimates based on straight-line distance and an assumed average speed. They are not live route or traffic estimates. Use Directions for an actual route.</p>
+      </section>
+    </aside>
 
-<h2>Nearest to You</h2>
-<div id="nearest-list"></div>
-</div>
+    <div class="map-wrap">
+      <div id="map" role="application" aria-label="Interactive map showing the eight Country Inns pubs"></div>
+    </div>
+  </section>
 
-<div id="map"></div>
+  <nav class="bottom-actions" aria-label="More Country Inns pages">
+    <a href="discover-pubs.html">← Discover Our Pubs</a>
+    <a class="secondary" href="home.html">Back to Home</a>
+  </nav>
+</main>
 
-</div>
-
-<div class="buttons">
-  <a href="home.html">⬅ Back to Home</a>
-</div>
+<footer>
+  <p>© <span id="current-year">2026</span> Country Inns. Proudly serving the New Forest.</p>
+  <p><a href="https://countryinnsnewforest.blogspot.com/">Read the Country Inns Journal</a></p>
+</footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
+(function () {
+  "use strict";
 
-const pubs = [
-  { name: "The Bold Forester", lat: 50.87494, lng: -1.46521, phone:"02380175588", bookingUrl:"https://www.theboldforesternewforest.co.uk/food/#restaurant_form" },
-  { name: "The Royal Oak", lat: 50.82664, lng: -1.43160, phone:"01590612228", bookingUrl:"https://www.theroyaloakbeaulieu.co.uk/food/#restaurant_form" },
-  { name: "The Trusty Servant", lat: 50.89828, lng: -1.60107, phone:"02380812137", bookingUrl:"https://www.thetrustyservant.co.uk/food/#restaurant_form" },
-  { name: "The New Forest Inn", lat: 50.87432, lng: -1.59547, phone:"02380284690", bookingUrl:"https://www.thenewforestinn.co.uk/food/#_restaurant_form" },
-  { name: "The Lamb Inn", lat: 50.95469, lng: -1.64080, phone:"01794331331", bookingUrl:"https://www.thelambnomansland.co.uk/food/#restaurant_form" },
-  { name: "The Rockingham Arms", lat: 50.960269, lng: -1.589535, phone:"01794324798", bookingUrl:"rockinghamarms.co.uk/food/#_restaurant_form" },
-  { name: "The Woolpack", lat: 50.77138, lng: -1.77875, phone:"01425672252", bookingUrl:"https://www.thewoolpacksopley.co.uk/food/#restaurant_form" },
-  { name: "The Fighting Cocks", lat: 50.93376, lng: -1.75063, phone:"01425655686", bookingUrl:"https://thefightingcockspub.co.uk/food/#restaurant_form"}
-];
+  var pubs = [
+    { name: "The Bold Forester", lat: 50.87494, lng: -1.46521, phone: "02380175588", bookingUrl: "https://www.theboldforesternewforest.co.uk/food/#restaurant_form" },
+    { name: "The Royal Oak", lat: 50.82664, lng: -1.43160, phone: "01590612228", bookingUrl: "https://www.theroyaloakbeaulieu.co.uk/food/#restaurant_form" },
+    { name: "The Trusty Servant", lat: 50.89828, lng: -1.60107, phone: "02380812137", bookingUrl: "https://www.thetrustyservant.co.uk/food/#restaurant_form" },
+    { name: "The New Forest Inn", lat: 50.87432, lng: -1.59547, phone: "02380284690", bookingUrl: "https://www.thenewforestinn.co.uk/food/#_restaurant_form" },
+    { name: "The Lamb Inn", lat: 50.95469, lng: -1.64080, phone: "01794331331", bookingUrl: "https://www.thelambnomansland.co.uk/food/#restaurant_form" },
+    { name: "The Rockingham Arms", lat: 50.960269, lng: -1.589535, phone: "01794324798", bookingUrl: "https://rockinghamarms.co.uk/food/#_restaurant_form" },
+    { name: "The Woolpack", lat: 50.77138, lng: -1.77875, phone: "01425672252", bookingUrl: "https://www.thewoolpacksopley.co.uk/food/#restaurant_form" },
+    { name: "The Fighting Cocks", lat: 50.93376, lng: -1.75063, phone: "01425655686", bookingUrl: "https://thefightingcockspub.co.uk/food/#restaurant_form" }
+  ];
 
-// MAP
-const map = L.map('map').setView([50.8746, -1.5936], 11);
+  var map = L.map("map", {
+    scrollWheelZoom: false
+  }).setView([50.8746, -1.5936], 11);
 
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+    maxZoom: 19
+  }).addTo(map);
 
-// PUB LIST
-const pubListDiv = document.getElementById("pub-list");
+  var markers = {};
+  var userMarker = null;
+  var locationButton = document.getElementById("location-button");
+  var locationStatus = document.getElementById("location-status");
+  var pubListDiv = document.getElementById("pub-list");
+  var nearestList = document.getElementById("nearest-list");
 
-pubs.forEach(pub => {
+  function directionsUrl(pub) {
+    return "https://www.google.com/maps/dir/?api=1&destination=" +
+      encodeURIComponent(pub.lat + "," + pub.lng);
+  }
 
-  const marker = L.marker([pub.lat, pub.lng]).addTo(map);
+  function showStatus(message, isError) {
+    locationStatus.textContent = message;
+    locationStatus.className = "location-status visible" + (isError ? " error" : "");
+  }
 
-  const mapsLink = `https://www.google.com/maps/dir/?api=1&destination=${pub.lat},${pub.lng}`;
+  function hideStatus() {
+    locationStatus.textContent = "";
+    locationStatus.className = "location-status";
+  }
 
-  marker.bindPopup(`
-    <strong>${pub.name}</strong><br>
-    <a href="${mapsLink}" target="_blank">Directions</a>
-  `);
-
-  const listItem = document.createElement("div");
-  listItem.className = "pub-item";
-  listItem.textContent = pub.name;
-
-  listItem.onclick = () => {
+  function focusPub(pub) {
     map.setView([pub.lat, pub.lng], 14);
-    marker.openPopup();
+    if (markers[pub.name]) {
+      markers[pub.name].openPopup();
+    }
+  }
+
+  pubs.forEach(function (pub) {
+    var marker = L.marker([pub.lat, pub.lng]).addTo(map);
+    marker.bindPopup(
+      "<strong>" + pub.name + "</strong><br>" +
+      '<a href="' + directionsUrl(pub) + '" target="_blank" rel="noopener">Get directions</a>'
+    );
+    markers[pub.name] = marker;
+
+    var listItem = document.createElement("button");
+    listItem.type = "button";
+    listItem.className = "pub-item";
+    listItem.textContent = pub.name;
+    listItem.addEventListener("click", function () {
+      focusPub(pub);
+    });
+    pubListDiv.appendChild(listItem);
+  });
+
+  function getDistance(lat1, lon1, lat2, lon2) {
+    var earthRadiusKm = 6371;
+    var dLat = (lat2 - lat1) * Math.PI / 180;
+    var dLon = (lon2 - lon1) * Math.PI / 180;
+
+    var a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * Math.PI / 180) *
+      Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+    var km = earthRadiusKm * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    return km * 0.621371;
+  }
+
+  function getDriveTimeMinutes(miles) {
+    return Math.round((miles / 30) * 60);
+  }
+
+  function formatDriveTime(miles) {
+    var minutes = getDriveTimeMinutes(miles);
+    return minutes <= 1 ? "about 1 min" : "about " + minutes + " mins";
+  }
+
+  function getBadge(minutes) {
+    if (minutes <= 5) {
+      return '<span class="badge green">Very close</span>';
+    }
+    if (minutes <= 12) {
+      return '<span class="badge yellow">Nearby</span>';
+    }
+    return '<span class="badge red">Further away</span>';
+  }
+
+  function renderNearest(userLat, userLon) {
+    var nearestPubs = pubs.map(function (pub) {
+      return {
+        pub: pub,
+        distance: getDistance(userLat, userLon, pub.lat, pub.lng)
+      };
+    });
+
+    nearestPubs.sort(function (a, b) {
+      return a.distance - b.distance;
+    });
+
+    nearestList.innerHTML = "";
+
+    nearestPubs.forEach(function (item) {
+      var pub = item.pub;
+      var minutes = getDriveTimeMinutes(item.distance);
+
+      var card = document.createElement("article");
+      card.className = "pub-card";
+
+      var badge = document.createElement("span");
+      badge.className = "badge " + (minutes <= 5 ? "green" : minutes <= 12 ? "yellow" : "red");
+      badge.textContent = minutes <= 5 ? "Very close" : minutes <= 12 ? "Nearby" : "Further away";
+
+      var name = document.createElement("strong");
+      name.textContent = pub.name;
+
+      var distance = document.createElement("p");
+      distance.textContent = item.distance.toFixed(1) + " miles away · Approx. " + formatDriveTime(item.distance) + " drive";
+
+      var actions = document.createElement("div");
+      actions.className = "pub-actions";
+
+      var directions = document.createElement("a");
+      directions.href = directionsUrl(pub);
+      directions.target = "_blank";
+      directions.rel = "noopener";
+      directions.textContent = "Directions";
+
+      var call = document.createElement("a");
+      call.href = "tel:" + pub.phone;
+      call.textContent = "Call";
+
+      var book = document.createElement("a");
+      book.href = pub.bookingUrl;
+      book.textContent = "Book";
+
+      actions.appendChild(directions);
+      actions.appendChild(call);
+      actions.appendChild(book);
+
+      card.appendChild(badge);
+      card.appendChild(name);
+      card.appendChild(distance);
+      card.appendChild(actions);
+      nearestList.appendChild(card);
+    });
+  }
+
+  function showNearest(position) {
+    var userLat = position.coords.latitude;
+    var userLon = position.coords.longitude;
+
+    if (userMarker) {
+      map.removeLayer(userMarker);
+    }
+
+    userMarker = L.marker([userLat, userLon])
+      .addTo(map)
+      .bindPopup("Your approximate location")
+      .openPopup();
+
+    renderNearest(userLat, userLon);
+
+    var bounds = L.latLngBounds([[userLat, userLon]]);
+    pubs.forEach(function (pub) {
+      bounds.extend([pub.lat, pub.lng]);
+    });
+    map.fitBounds(bounds, { padding: [35, 35], maxZoom: 11 });
+
+    showStatus("Your nearest pubs are now listed by distance. Your location is not saved by this page.", false);
+  }
+
+  function handleLocationError(error) {
+    var message;
+
+    if (error.code === 1) {
+      message = "Location access was blocked. You can still browse all eight pubs on the map. If you want to try again, allow location access for this site in your browser settings.";
+    } else if (error.code === 2) {
+      message = "We couldn't determine your location. Check that location services are switched on and try again, or browse the map manually.";
+    } else if (error.code === 3) {
+      message = "Finding your location took too long. Please try again, or browse the map manually.";
+    } else {
+      message = "We couldn't access your location. You can still browse all eight pubs on the map.";
+    }
+
+    showStatus(message, true);
+  }
+
+  window.getLocation = function () {
+    if (!navigator.geolocation) {
+      showStatus("Location services aren't available in this browser. You can still browse all eight pubs on the map.", true);
+      return;
+    }
+
+    hideStatus();
+    locationButton.disabled = true;
+    locationButton.textContent = "Finding your location…";
+
+    navigator.geolocation.getCurrentPosition(
+      function (position) {
+        locationButton.disabled = false;
+        locationButton.textContent = "📍 Update My Location";
+        showNearest(position);
+      },
+      function (error) {
+        locationButton.disabled = false;
+        locationButton.textContent = "📍 Try My Location Again";
+        handleLocationError(error);
+      },
+      {
+        enableHighAccuracy: false,
+        timeout: 12000,
+        maximumAge: 300000
+      }
+    );
   };
 
-  pubListDiv.appendChild(listItem);
-});
+  document.getElementById("current-year").textContent = new Date().getFullYear();
 
-// DISTANCE (miles)
-function getDistance(lat1, lon1, lat2, lon2){
-  const R = 6371;
-  const dLat = (lat2-lat1) * Math.PI/180;
-  const dLon = (lon2-lon1) * Math.PI/180;
+  window.setTimeout(function () {
+    map.invalidateSize();
+  }, 250);
 
-  const a =
-    Math.sin(dLat/2)**2 +
-    Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180) *
-    Math.sin(dLon/2)**2;
-
-  const km = R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
-  return km * 0.621371;
-}
-
-// DRIVE TIME
-function getDriveTimeMinutes(miles){
-  return Math.round((miles / 30) * 60);
-}
-
-function formatDriveTime(miles){
-  const mins = getDriveTimeMinutes(miles);
-  return mins <= 1 ? "1 min" : `${mins} min`;
-}
-
-// BADGE
-function getBadge(mins){
-  if (mins <= 5) return `<span class="badge green">🟢 Very Close</span>`;
-  if (mins <= 12) return `<span class="badge yellow">🟡 Nearby</span>`;
-  return `<span class="badge red">🔴 Further</span>`;
-}
-
-// LOCATION
-function getLocation(){
-  navigator.geolocation.getCurrentPosition(showNearest);
-}
-
-// SHOW NEAREST
-function showNearest(position){
-
-  const userLat = position.coords.latitude;
-  const userLon = position.coords.longitude;
-
-  map.setView([userLat, userLon], 12);
-
-  L.marker([userLat, userLon]).addTo(map)
-    .bindPopup("You are here")
-    .openPopup();
-
-  pubs.forEach(pub=>{
-    pub.distance = getDistance(userLat,userLon,pub.lat,pub.lng);
+  window.addEventListener("resize", function () {
+    map.invalidateSize();
   });
-
-  pubs.sort((a,b)=>a.distance-b.distance);
-
-  const container = document.getElementById("nearest-list");
-  container.innerHTML = "";
-
-  pubs.forEach(pub=>{
-    const mins = getDriveTimeMinutes(pub.distance);
-
-    container.innerHTML += `
-      <div class="pub-card">
-
-        ${getBadge(mins)}
-
-        <strong>${pub.name}</strong>
-
-        <p>
-          📍 ${pub.distance.toFixed(1)} miles • 🚗 ${formatDriveTime(pub.distance)} drive
-        </p>
-
-        <div class="pub-actions">
-          <a href="https://www.google.com/maps/dir/?api=1&destination=${pub.lat},${pub.lng}" target="_blank">Directions</a>
-          <a href="tel:${pub.phone}">Call</a>
-          <a href="${pub.bookingUrl}">Book</a>
-        </div>
-
-      </div>
-    `;
-  });
-}
-
-window.addEventListener("load", ()=>{
-  navigator.geolocation.getCurrentPosition(showNearest);
-});
-
-setTimeout(()=>map.invalidateSize(),300);
-window.addEventListener("resize",()=>map.invalidateSize());
-
+})();
 </script>
-
 </body>
 </html>
