@@ -46,6 +46,19 @@ body{
 a{color:inherit}
 button,a{touch-action:manipulation}
 
+.skip-link{
+  position:absolute;
+  top:-60px;
+  left:12px;
+  z-index:2000;
+  padding:10px 14px;
+  border-radius:8px;
+  background:#fff;
+  color:var(--green);
+  font-weight:700
+}
+.skip-link:focus{top:12px}
+
 .topbar{
   background:var(--green);
   color:#fff;
@@ -355,30 +368,93 @@ button,a{touch-action:manipulation}
   .favourites-section{padding:16px}
 }
 
+/* FIND A PUB OR BOOK A VISIT */
 .footer-note{
   background:var(--cream);
+  border:1px solid #e7e1d2;
   border-radius:var(--radius);
-  padding:22px;
+  padding:30px;
   margin:0 0 34px;
   text-align:center
 }
 
 .footer-note h2{
-  font-size:1.2rem;
+  font-size:clamp(1.35rem,3vw,1.7rem);
   color:var(--green);
-  margin:0 0 8px
+  margin:0 0 9px
 }
 
-.footer-note p{
-  margin:0 auto 14px;
+.footer-note > p{
+  margin:0 auto 22px;
   color:var(--muted);
-  line-height:1.55;
+  line-height:1.6;
   max-width:680px
 }
 
-.footer-note a{
+.action-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  max-width:780px;
+  margin:0 auto
+}
+
+.action-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:178px;
+  padding:22px 20px;
+  border:1px solid #d9dfd2;
+  border-radius:15px;
+  background:#fff;
   color:var(--green);
-  font-weight:700
+  text-decoration:none;
+  box-shadow:0 4px 14px rgba(25,40,20,.07);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+}
+
+.action-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--gold);
+  box-shadow:0 9px 22px rgba(25,40,20,.12)
+}
+
+.action-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:48px;
+  height:48px;
+  margin-bottom:12px;
+  border-radius:50%;
+  background:var(--cream);
+  font-size:1.45rem
+}
+
+.action-card strong{
+  display:block;
+  margin-bottom:7px;
+  font-size:1.08rem
+}
+
+.action-card span:last-child{
+  max-width:290px;
+  color:var(--muted);
+  font-size:.91rem;
+  line-height:1.5
+}
+
+a:focus-visible,button:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px
+}
+
+@media(max-width:650px){
+  .footer-note{padding:22px 16px}
+  .action-grid{grid-template-columns:1fr;gap:12px}
+  .action-card{min-height:150px}
 }
 
 footer{
@@ -450,6 +526,8 @@ footer a{color:#fff}
 
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <div class="topbar">
   <a class="brand" href="home.html">COUNTRY INNS</a>
   <a class="back-link" href="home.html">← Home</a>
@@ -461,7 +539,7 @@ footer a{color:#fff}
   <p>From village locals to country escapes, discover the eight Country Inns pubs across the New Forest and Hampshire.</p>
 </header>
 
-<main class="container">
+<main class="container" id="main-content">
 
   <section class="intro">
     <h2>Find your next Country Inns visit</h2>
@@ -489,7 +567,7 @@ footer a{color:#fff}
         <span class="heart" aria-hidden="true">♡</span>
         <span class="favourite-button-text">Add to favourites</span>
       </button>
-      <img src="bold-forester-images/Restaurant Images/boldforestermain.jpg" alt="The Bold Forester" loading="lazy">
+      <img src="bold-forester-images/Restaurant Images/boldforestermain.jpg" alt="The Bold Forester" loading="lazy" decoding="async">
       <div class="pub-body">
         <div class="pub-location">Marchwood</div>
         <h3>The Bold Forester</h3>
@@ -504,7 +582,7 @@ footer a{color:#fff}
         <span class="heart" aria-hidden="true">♡</span>
         <span class="favourite-button-text">Add to favourites</span>
       </button>
-      <img src="Lamb-Inn-images/LambInn.jpg" alt="The Lamb Inn" loading="lazy">
+      <img src="Lamb-Inn-images/LambInn.jpg" alt="The Lamb Inn" loading="lazy" decoding="async">
       <div class="pub-body">
         <div class="pub-location">Nomansland</div>
         <h3>The Lamb Inn</h3>
@@ -519,7 +597,7 @@ footer a{color:#fff}
         <span class="heart" aria-hidden="true">♡</span>
         <span class="favourite-button-text">Add to favourites</span>
       </button>
-      <img src="Royal-Oak-images/The Royal Oak.jpeg" alt="The Royal Oak" loading="lazy">
+      <img src="Royal-Oak-images/The Royal Oak.jpeg" alt="The Royal Oak" loading="lazy" decoding="async">
       <div class="pub-body">
         <div class="pub-location">Beaulieu Hilltop</div>
         <h3>The Royal Oak</h3>
@@ -534,7 +612,7 @@ footer a{color:#fff}
         <span class="heart" aria-hidden="true">♡</span>
         <span class="favourite-button-text">Add to favourites</span>
       </button>
-      <img src="Woolpack-images/Woolpack.jpg" alt="The Woolpack" loading="lazy">
+      <img src="Woolpack-images/Woolpack.jpg" alt="The Woolpack" loading="lazy" decoding="async">
       <div class="pub-body">
         <div class="pub-location">Sopley</div>
         <h3>The Woolpack</h3>
@@ -549,7 +627,7 @@ footer a{color:#fff}
         <span class="heart" aria-hidden="true">♡</span>
         <span class="favourite-button-text">Add to favourites</span>
       </button>
-      <img src="Fighting-Cocks-images/fighting-coq-scaled.jpg" alt="The Fighting Cocks" loading="lazy">
+      <img src="Fighting-Cocks-images/fighting-coq-scaled.jpg" alt="The Fighting Cocks" loading="lazy" decoding="async">
       <div class="pub-body">
         <div class="pub-location">Godshill</div>
         <h3>The Fighting Cocks</h3>
@@ -564,7 +642,7 @@ footer a{color:#fff}
         <span class="heart" aria-hidden="true">♡</span>
         <span class="favourite-button-text">Add to favourites</span>
       </button>
-      <img src="Trusty-Servant-images/Trusty.jpg" alt="The Trusty Servant" loading="lazy">
+      <img src="Trusty-Servant-images/Trusty.jpg" alt="The Trusty Servant" loading="lazy" decoding="async">
       <div class="pub-body">
         <div class="pub-location">Minstead</div>
         <h3>The Trusty Servant</h3>
@@ -579,7 +657,7 @@ footer a{color:#fff}
         <span class="heart" aria-hidden="true">♡</span>
         <span class="favourite-button-text">Add to favourites</span>
       </button>
-      <img src="New-Forest-Inn-images/NFI.jpg" alt="The New Forest Inn" loading="lazy">
+      <img src="New-Forest-Inn-images/NFI.jpg" alt="The New Forest Inn" loading="lazy" decoding="async">
       <div class="pub-body">
         <div class="pub-location">Emery Down</div>
         <h3>The New Forest Inn</h3>
@@ -594,7 +672,7 @@ footer a{color:#fff}
         <span class="heart" aria-hidden="true">♡</span>
         <span class="favourite-button-text">Add to favourites</span>
       </button>
-      <img src="Rockingham-Arms-images/Rockingham-Arms-1.jpg" alt="The Rockingham Arms" loading="lazy">
+      <img src="Rockingham-Arms-images/Rockingham-Arms-1.jpg" alt="The Rockingham Arms" loading="lazy" decoding="async">
       <div class="pub-body">
         <div class="pub-location">West Wellow</div>
         <h3>The Rockingham Arms</h3>
@@ -605,12 +683,23 @@ footer a{color:#fff}
 
   </section>
 
-  <section class="footer-note">
-    <h2>Not sure where to go?</h2>
-    <p>Use the app to find a Country Inns pub, browse the current menus or make a booking.</p>
-    <a href="find-us.html">Find your nearest pub</a>
-    &nbsp; · &nbsp;
-    <a href="booking.html">Book a table</a>
+  <section class="footer-note" aria-labelledby="next-visit-heading">
+    <h2 id="next-visit-heading">Where will we see you?</h2>
+    <p>Whether you're looking for somewhere nearby or already have a favourite in mind, we're looking forward to welcoming you.</p>
+
+    <div class="action-grid">
+      <a class="action-card" href="find-us.html">
+        <span class="action-icon" aria-hidden="true">📍</span>
+        <strong>Find Your Nearest Pub</strong>
+        <span>Explore our map and discover your nearest Country Inns pub.</span>
+      </a>
+
+      <a class="action-card" href="booking.html">
+        <span class="action-icon" aria-hidden="true">📅</span>
+        <strong>Book Your Visit</strong>
+        <span>Choose your Country Inns pub and book a table.</span>
+      </a>
+    </div>
   </section>
 
 </main>
@@ -762,7 +851,7 @@ footer a{color:#fff}
     });
 
     var count = savedPubs.length;
-    favouritesCount.textContent = count + (count === 1 ? " saved" : " saved");
+    favouritesCount.textContent = count + (count === 1 ? " pub saved" : " pubs saved");
     favouritesEmpty.hidden = count > 0;
     favouritesList.hidden = count === 0;
 
