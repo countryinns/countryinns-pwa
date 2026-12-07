@@ -481,41 +481,99 @@ section{
 
 
 /* =========================
-   UTILITY CARDS
+   UTILITY ACTION CARDS
 ========================= */
+
+.utility-section{
+  background:var(--cream);
+  padding:15px 20px 45px;
+}
 
 .utility-row{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-  margin-top:18px
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  max-width:1000px;
+  margin:0 auto;
 }
 
 .utility-card{
-  min-height:120px;
-  border-radius:16px;
-  padding:24px;
-  background:linear-gradient(135deg,#eef3ea,#fff);
+  min-height:190px;
+  padding:28px 22px;
+  background:#fff;
+  border:1px solid rgba(45,80,22,.12);
+  border-radius:18px;
+  box-shadow:0 6px 20px rgba(25,40,20,.08);
   display:flex;
+  flex-direction:column;
   align-items:center;
-  gap:18px;
+  justify-content:center;
+  text-align:center;
   text-decoration:none;
-  border:1px solid rgba(45,80,22,.10);
-  box-shadow:var(--shadow)
+  color:var(--ink);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+
+.utility-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 13px 28px rgba(25,40,20,.14);
+  border-color:rgba(45,80,22,.35);
+}
+
+.utility-card:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:4px;
 }
 
 .utility-card .icon{
-  font-size:2.2rem
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  background:#edf3e8;
+  color:var(--green);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  margin-bottom:15px;
 }
 
 .utility-card strong{
-  font-size:1.1rem
+  font-size:1.15rem;
+  color:var(--green);
 }
 
 .utility-card p{
-  margin:5px 0 0;
+  margin:8px 0 15px;
   color:var(--muted);
-  font-size:.9rem
+  font-size:.92rem;
+  line-height:1.5;
+}
+
+.utility-card .utility-action{
+  display:inline-block;
+  background:var(--green);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:9px;
+  font-size:.88rem;
+  font-weight:700;
+}
+
+.utility-card:hover .utility-action{
+  background:var(--green2);
+}
+
+@media(max-width:700px){
+  .utility-row{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .utility-card{
+    min-height:175px;
+    padding:24px 18px;
+  }
 }
 
 
@@ -1452,61 +1510,64 @@ footer{
 </section>
 
 
-    <!-- PUB UTILITIES -->
+<!-- =========================
+     FIND A PUB & FEEDBACK
+========================= -->
 
-    <div class="utility-row">
+<section class="utility-section">
 
+  <div class="utility-row">
 
-      <a
-        class="utility-card"
-        href="find-us.html"
-      >
+    <a
+      class="utility-card"
+      href="find-us.html"
+      aria-label="Find your nearest Country Inns pub"
+    >
 
-        <span class="icon">
-          📍
-        </span>
+      <span class="icon" aria-hidden="true">
+        📍
+      </span>
 
-        <div>
+      <strong>
+        Find Your Nearest Pub
+      </strong>
 
-          <strong>
-            Find Our Nearest Pub
-          </strong>
+      <p>
+        Discover the Country Inns pub closest to you
+        and get directions for your visit.
+      </p>
 
-          <p>
-            Let the app help you discover
-            the Country Inn closest to you.
-          </p>
+      <span class="utility-action">
+        Find a Pub →
+      </span>
 
-        </div>
-
-      </a>
-
-
-      <a
-        class="utility-card"
-        href="feedback.html"
-      >
-
-        <span class="icon">
-          💬
-        </span>
-
-        <div>
-
-          <strong>
-            Give Us Your Feedback
-          </strong>
-
-          <p>
-            Tell us about your Country Inns experience.
-          </p>
-
-        </div>
-
-      </a>
+    </a>
 
 
-    </div>
+    <a
+      class="utility-card"
+      href="feedback.html"
+      aria-label="Give feedback about your Country Inns experience"
+    >
+
+      <span class="icon" aria-hidden="true">
+        💬
+      </span>
+
+      <strong>
+        Give Us Your Feedback
+      </strong>
+
+      <p>
+        We would love to hear about your experience
+        and what you think of our pubs.
+      </p>
+
+      <span class="utility-action">
+        Share Your Feedback →
+      </span>
+
+    </a>
 
   </div>
 
