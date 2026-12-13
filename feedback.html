@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
   <title>Customer Feedback | Country Inns</title>
+
   <!-- Google Analytics 4 - Country Inns App -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V9LK207TCB"></script>
   <script>
@@ -15,6 +17,7 @@
     gtag('js', new Date());
     gtag('config', 'G-V9LK207TCB');
   </script>
+
   <style>
     :root {
       --bg:#0f2f1f;
@@ -25,7 +28,7 @@
     }
 
     html, body {
-      height:100%;
+      min-height:100%;
       margin:0;
     }
 
@@ -47,6 +50,7 @@
       color:#fff;
 
       overflow-y:auto;
+      box-sizing:border-box;
     }
 
     h1 {
@@ -67,6 +71,7 @@
       width:100%;
       max-width:950px;
       padding:30px;
+      box-sizing:border-box;
 
       background:var(--card);
       border-radius:14px;
@@ -82,8 +87,10 @@
 
     .pub-tile {
       display:flex;
+      flex-direction:column;
       align-items:center;
       justify-content:center;
+      gap:8px;
 
       min-height:85px;
 
@@ -94,6 +101,7 @@
       background:var(--tile);
       padding:18px;
       border-radius:10px;
+      box-sizing:border-box;
 
       font-weight:bold;
       font-size:1rem;
@@ -103,9 +111,21 @@
       box-shadow:0 2px 6px rgba(0,0,0,0.3);
     }
 
+    .pub-tile small {
+      font-weight:normal;
+      font-size:0.85rem;
+      opacity:0.85;
+    }
+
     .pub-tile:hover {
       background:var(--tile-hover);
       transform:translateY(-3px) scale(1.02);
+    }
+
+    .pub-tile:focus-visible,
+    .buttons a:focus-visible {
+      outline:3px solid var(--gold);
+      outline-offset:3px;
     }
 
     .buttons {
@@ -140,6 +160,10 @@
       h1 {
         font-size:1.6rem;
       }
+
+      .pubs-grid {
+        grid-template-columns:1fr;
+      }
     }
   </style>
 </head>
@@ -153,46 +177,46 @@
 
     <div class="pubs-grid">
 
-      <a class="pub-tile"
-           <a href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Fighting+Cocks">Leave Feedback</a>
-         The Fighting Cocks
+      <a class="pub-tile" href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Fighting+Cocks">
+        <span>The Fighting Cocks</span>
+        <small>Leave Feedback</small>
       </a>
 
-      <a class="pub-tile"
-           <a href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Lamb+Inn">Leave Feedback</a>
-         The Lamb Inn
+      <a class="pub-tile" href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Lamb+Inn">
+        <span>The Lamb Inn</span>
+        <small>Leave Feedback</small>
       </a>
 
-      <a class="pub-tile"
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Royal+Oak">Leave Feedback</a>
-         The Royal Oak
+      <a class="pub-tile" href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Royal+Oak">
+        <span>The Royal Oak</span>
+        <small>Leave Feedback</small>
       </a>
 
-      <a class="pub-tile"
-           <a href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Woolpack">Leave Feedback</a>
-         The Woolpack
+      <a class="pub-tile" href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Woolpack">
+        <span>The Woolpack</span>
+        <small>Leave Feedback</small>
       </a>
 
-      <a class="pub-tile"
-           <a href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Trusty+Servant">Leave Feedback</a>
-         The Trusty Servant
+      <a class="pub-tile" href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Trusty+Servant">
+        <span>The Trusty Servant</span>
+        <small>Leave Feedback</small>
       </a>
 
-      <a class="pub-tile"
-           <a href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+New+Forest+Inn">Leave Feedback</a>
-         The New Forest Inn
+      <a class="pub-tile" href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+New+Forest+Inn">
+        <span>The New Forest Inn</span>
+        <small>Leave Feedback</small>
       </a>
 
-      <a class="pub-tile"
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Bold+Forester">Leave Feedback</a>
-         The Bold Forester
+      <a class="pub-tile" href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Bold+Forester">
+        <span>The Bold Forester</span>
+        <small>Leave Feedback</small>
       </a>
-      
-      <a class="pub-tile"
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Rockingham+Arms">Leave Feedback</a>
-         The Rockingham Arms
+
+      <a class="pub-tile" href="https://docs.google.com/forms/d/e/1FAIpQLSckozcIPcgbZOX8rvyeqh8QfqzyPjQdQHpapFvzACa3P2rKTg/viewform?usp=pp_url&entry.136569618=The+Rockingham+Arms">
+        <span>The Rockingham Arms</span>
+        <small>Leave Feedback</small>
       </a>
-      
+
     </div>
 
   </div>
