@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -940,6 +941,31 @@ footer a{color:#fff}
 
   var weeklyEvents = document.getElementById("weekly-events");
   var weeklyEmpty = document.getElementById("weekly-empty");
+
+
+  // =====================================================
+  // AUTOMATIC PUB FILTER FROM URL
+  // Example: whats-on.html?pub=fighting-cocks
+  // =====================================================
+
+  var urlParams = new URLSearchParams(window.location.search);
+  var requestedPub = urlParams.get("pub");
+
+  var validPubs = [
+    "lamb-inn",
+    "fighting-cocks",
+    "bold-forester",
+    "royal-oak",
+    "new-forest-inn",
+    "trusty-servant",
+    "woolpack",
+    "rockingham-arms"
+  ];
+
+  if(validPubs.indexOf(requestedPub) !== -1){
+    monthlyFilter.value = requestedPub;
+    weeklyFilter.value = requestedPub;
+  }
 
 
   function filterEventCards(container, selectedPub){
