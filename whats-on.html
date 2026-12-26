@@ -834,6 +834,25 @@ footer a{color:#fff}
   var weeklyEvents = document.getElementById("weekly-events");
   var weeklyEmpty = document.getElementById("weekly-empty");
 
+  // Automatically select the pub passed in the page URL.
+  // Example: whats-on.html?pub=bold-forester
+  var urlParams = new URLSearchParams(window.location.search);
+  var requestedPub = urlParams.get("pub");
+
+  if(requestedPub){
+    var validPub = Array.prototype.some.call(
+      monthlyFilter.options,
+      function(option){
+        return option.value === requestedPub;
+      }
+    );
+
+    if(validPub){
+      monthlyFilter.value = requestedPub;
+      weeklyFilter.value = requestedPub;
+    }
+  }
+
   function filterEventCards(container, selectedPub){
     var cards = container.querySelectorAll(".event-card");
     var visibleCount = 0;
