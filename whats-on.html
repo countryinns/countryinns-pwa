@@ -1,25 +1,39 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Country Inns – Discover pubs, menus, events, bookings and stays across the New Forest.">
+
 <meta name="theme-color" content="#2d5016">
-<meta name="description" content="Discover monthly events and regular weekly activities across the Country Inns pubs.">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Country Inns">
+
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
-<title>What's Happening | Country Inns</title>
 
-<!-- Google Analytics 4 -->
+<link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+
+<title>Country Inns | New Forest Pubs</title>
+
+<!-- Google Analytics 4 - Country Inns App -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V9LK207TCB"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-V9LK207TCB');
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', 'G-V9LK207TCB');
 </script>
 
 <style>
+
 :root{
   --green:#2d5016;
   --green2:#3d6b20;
@@ -32,1073 +46,2727 @@ gtag('config', 'G-V9LK207TCB');
   --radius:18px
 }
 
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
+*{
+  box-sizing:border-box
+}
+
+html{
+  scroll-behavior:smooth
+}
 
 body{
   margin:0;
   font-family:Arial,sans-serif;
   background:#f4f5f2;
   color:var(--ink);
+  opacity:1;
+  transition:opacity .4s ease;
   padding-top:env(safe-area-inset-top);
-  padding-bottom:calc(82px + env(safe-area-inset-bottom))
+  padding-bottom:calc(86px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling:touch
 }
 
-a{color:inherit}
-button,a{touch-action:manipulation}
+body.loaded{
+  opacity:1
+}
 
-.topbar{
-  background:var(--green);
-  color:#fff;
-  padding:13px 18px;
+a{
+  color:inherit
+}
+
+button,
+a{
+  touch-action:manipulation
+}
+
+
+/* =========================
+   SPLASH SCREEN
+========================= */
+
+#app-splash{
+  position:fixed;
+  inset:0;
+  z-index:20000;
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:12px
-}
-
-.brand{
-  font-weight:700;
-  letter-spacing:.04em;
-  text-decoration:none
-}
-
-.back-link{
-  color:#fff;
-  text-decoration:none;
-  font-size:.9rem;
-  border:1px solid rgba(255,255,255,.45);
-  padding:8px 12px;
-  border-radius:999px
-}
-
-.hero{
-  background:linear-gradient(135deg,#2d5016,#3d6b20);
+  justify-content:center;
+  background:linear-gradient(135deg,#17350e,#3d6b20);
   color:#fff;
   text-align:center;
-  padding:48px 20px 44px
+  transition:opacity .45s ease,visibility .45s ease
 }
 
-.hero .eyebrow{
-  font-size:.78rem;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  font-weight:700;
-  opacity:.9
-}
-
-.hero h1{
-  font-size:clamp(2rem,6vw,3.2rem);
-  line-height:1.08;
-  margin:12px 0
-}
-
-.hero p{
-  max-width:650px;
-  margin:0 auto;
-  line-height:1.6;
-  color:rgba(255,255,255,.92)
-}
-
-.month-pill{
-  display:inline-block;
-  margin-top:20px;
-  background:rgba(255,255,255,.15);
-  border:1px solid rgba(255,255,255,.35);
-  border-radius:999px;
-  padding:9px 16px;
-  font-weight:700
-}
-
-.container{
-  width:min(100% - 32px,1000px);
-  margin:0 auto
-}
-
-.intro{
-  padding:30px 0 18px;
-  text-align:center
-}
-
-.intro h2{
-  font-size:1.45rem;
-  margin:0 0 8px;
-  color:var(--green)
-}
-
-.intro p{
-  color:var(--muted);
-  line-height:1.6;
-  margin:0 auto;
-  max-width:680px
-}
-
-.month-section,.weekly-section{
-  padding:8px 0 12px
-}
-
-.month-heading{
-  color:var(--green);
-  font-size:1.4rem;
-  margin:10px 0 5px
-}
-
-.month-description{
-  color:var(--muted);
-  line-height:1.5;
-  margin:0 0 12px
-}
-
-.pub-filter{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:10px;
-  margin:16px 0 8px;
-  padding:13px 15px;
-  background:#fff;
-  border:1px solid #e2e8dc;
-  border-radius:12px
-}
-
-.pub-filter label{
-  color:var(--green);
-  font-weight:700;
-  font-size:.92rem
-}
-
-.pub-filter select{
-  flex:1;
-  min-width:190px;
-  max-width:100%;
-  padding:11px 38px 11px 12px;
-  border:1px solid #b9c5b2;
-  border-radius:9px;
-  background:#fff;
-  color:var(--ink);
-  font:inherit
-}
-
-.event-list{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-  padding:12px 0 30px
-}
-
-.event-card{
-  background:var(--card);
-  border-radius:var(--radius);
-  overflow:hidden;
-  box-shadow:var(--shadow);
+.splash-content{
   display:flex;
   flex-direction:column;
-  transition:transform .2s ease,box-shadow .2s ease
+  align-items:center;
+  animation:splashFadeIn .45s ease
 }
 
-@media(hover:hover) and (pointer:fine){
-  .event-card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 12px 30px rgba(25,40,20,.16)
+.splash-logo{
+  width:88px;
+  height:88px;
+  object-fit:contain;
+  border-radius:20px;
+  box-shadow:0 8px 25px rgba(0,0,0,.25);
+  margin-bottom:18px
+}
+
+.splash-title{
+  font-size:1.8rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin:0
+}
+
+.splash-subtitle{
+  font-size:.85rem;
+  margin-top:8px;
+  opacity:.9;
+  letter-spacing:.08em
+}
+
+.splash-loader{
+  width:42px;
+  height:3px;
+  margin-top:24px;
+  border-radius:99px;
+  background:rgba(255,255,255,.3);
+  overflow:hidden
+}
+
+.splash-loader:after{
+  content:"";
+  display:block;
+  width:45%;
+  height:100%;
+  background:#fff;
+  border-radius:99px;
+  animation:splashLoad .8s ease-in-out infinite
+}
+
+.hidden{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important
+}
+
+@keyframes splashFadeIn{
+  from{
+    opacity:0;
+    transform:scale(.97)
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1)
   }
 }
 
-@media(prefers-reduced-motion:reduce){
-  .event-card{transition:none}
-  .event-card:hover{transform:none}
+@keyframes splashLoad{
+  0%{
+    transform:translateX(-100%)
+  }
+
+  100%{
+    transform:translateX(230%)
+  }
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+header{
+  position:relative;
+  min-height:430px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.08),
+      rgba(0,0,0,.72)
+    ),
+    url('andy-newton-Od9W1_kbX8s-unsplash.jpg')
+    center/cover no-repeat;
+
+  color:#fff;
+  text-align:center;
+  padding:80px 20px 48px
+}
+
+header .hero-inner{
+  max-width:900px
+}
+
+header h1{
+  font-size:clamp(2.4rem,6vw,4.2rem);
+  line-height:1.05;
+  margin:0;
+  text-shadow:2px 2px 8px rgba(0,0,0,.55)
+}
+
+header h2{
+  font-size:clamp(1.1rem,2.6vw,1.55rem);
+  margin:14px 0 8px;
+  font-weight:500
+}
+
+header h3{
+  font-size:1rem;
+  margin:0;
+  opacity:.95;
+  font-weight:600
+}
+
+.hero-kicker{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:7px 12px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:999px;
+  background:rgba(0,0,0,.22);
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase
+}
+
+
+/* =========================
+   GLOBAL NOTICE
+========================= */
+
+.global-notice{
+  background:linear-gradient(135deg,#7f1936,#a72d4d);
+  color:#fff;
+  text-align:center;
+  padding:15px 20px;
+  font-size:1rem;
+  font-weight:700
+}
+
+.global-notice span{
+  display:inline-block;
+  margin:3px 7px 0;
+  font-weight:400;
+  font-size:.9rem
+}
+
+
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
+section{
+  padding:42px 20px
+}
+
+.section-inner{
+  max-width:1200px;
+  margin:auto
+}
+
+.section-heading{
+  text-align:center;
+  margin:0 0 24px
+}
+
+.section-heading h2{
+  font-size:clamp(1.8rem,4vw,2.3rem);
+  margin:0 0 8px
+}
+
+.section-heading p{
+  max-width:720px;
+  margin:0 auto;
+  color:var(--muted);
+  line-height:1.55
+}
+
+
+/* =========================
+   ACTIONS
+========================= */
+
+.actions-section{
+  padding-top:30px;
+  background:var(--cream)
+}
+
+.actions-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:14px;
+  max-width:1200px;
+  margin:auto
+}
+
+.action-card{
+  min-height:128px;
+  padding:20px 12px;
+  background:#fff;
+  border:1px solid rgba(45,80,22,.10);
+  border-radius:16px;
+  box-shadow:0 5px 16px rgba(25,40,20,.08);
+  text-decoration:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transition:transform .2s,box-shadow .2s
+}
+
+.action-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 24px rgba(25,40,20,.13)
+}
+
+.action-icon{
+  font-size:2rem;
+  line-height:1;
+  margin-bottom:11px
+}
+
+.action-card strong{
+  font-size:.98rem
+}
+
+.action-card small{
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:.78rem;
+  line-height:1.3
+}
+
+
+/* =========================
+   WHAT'S ON
+========================= */
+
+.feature-section{
+  background:#f4f5f2
+}
+
+.events-scroll{
+  display:flex;
+  gap:20px;
+  overflow-x:auto;
+  scroll-snap-type:x proximity;
+  padding:4px 4px 20px
+}
+
+.events-scroll::-webkit-scrollbar{
+  display:none
+}
+
+.event-card{
+  flex:0 0 270px;
+  background:#fff;
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  transition:transform .2s,box-shadow .2s
+}
+
+.event-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px rgba(25,40,20,.14)
 }
 
 .event-card img{
   width:100%;
-  height:190px;
-  object-fit:cover;
-  background:#e7e9e3
+  height:165px;
+  object-fit:cover
 }
 
-.event-card img.weekly-poster{
-  height:auto;
-  max-height:560px;
-  object-fit:contain;
-  background:#f7f0e8
-}
-
-.event-body{
+.event-card-body{
   padding:18px;
   display:flex;
   flex-direction:column;
   flex:1
 }
 
-.event-date,.weekly-label{
-  display:inline-block;
-  align-self:flex-start;
-  background:#edf2e8;
-  color:var(--green);
-  font-weight:700;
-  font-size:.82rem;
-  padding:6px 10px;
-  border-radius:999px;
-  margin-bottom:10px
-}
-
-.event-body h3{
+.event-card h3{
   margin:0 0 8px;
-  font-size:1.2rem;
-  color:var(--green)
+  font-size:1.18rem
 }
 
-.event-pub{
-  font-weight:700;
-  color:var(--gold);
-  font-size:.9rem;
-  margin:0 0 9px
+.event-card p{
+  margin:0 0 15px;
+  color:#4e584f;
+  line-height:1.5;
+  font-size:.94rem
 }
 
-.event-body p{
-  margin:0 0 16px;
-  line-height:1.55;
-  color:#515b50
-}
-
-.btn{
+.event-card .btn{
+  margin-top:auto;
   display:inline-block;
-  text-align:center;
-  text-decoration:none;
   background:var(--green);
   color:#fff;
+  padding:11px 14px;
+  border-radius:9px;
+  text-decoration:none;
   font-weight:700;
-  padding:11px 15px;
-  border-radius:10px;
-  margin-top:auto
+  text-align:center
 }
 
-.btn:hover{background:var(--green2)}
+.event-card .btn:hover{
+  background:var(--green2)
+}
 
-.event-actions{
+
+/* =========================
+   PUBS
+========================= */
+
+.pubs-section{
+  background:#fff
+}
+
+.pubs-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px
+}
+
+.pub-tile{
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  text-decoration:none;
   display:flex;
   flex-direction:column;
-  gap:9px;
-  margin-top:auto
+  border:1px solid rgba(0,0,0,.05);
+  transition:transform .2s,box-shadow .2s
 }
 
-.event-actions .btn{margin-top:0}
-
-.btn-secondary{
-  background:#fff;
-  color:var(--green);
-  border:2px solid var(--green)
+.pub-tile:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 28px rgba(25,40,20,.14)
 }
 
-.btn-secondary:hover{
-  background:#edf2e8;
-  color:var(--green)
+.pub-tile img{
+  width:100%;
+  height:185px;
+  object-fit:cover
 }
 
-.weekly-section{
-  margin:12px 0 28px;
-  padding:22px;
-  background:var(--cream);
-  border-radius:var(--radius)
+.pub-tile .pub-copy{
+  padding:15px 16px 17px
 }
 
-.weekly-section .month-heading{margin-top:0}
-.weekly-section .event-list{padding-bottom:4px}
-
-.weekly-label{
-  background:#e5eee0;
-  font-size:.8rem;
-  padding:7px 11px;
-  margin-bottom:12px
+.pub-tile strong{
+  font-size:1.05rem
 }
 
-.empty-note{
-  background:#fff;
-  border:1px dashed #b9c5b2;
-  border-radius:var(--radius);
-  padding:24px;
-  text-align:center;
-  color:var(--muted);
-  line-height:1.6;
-  margin:12px 0 30px
-}
-
-.empty-note strong{
+.pub-tile small{
   display:block;
-  color:var(--green);
-  font-size:1.1rem;
-  margin-bottom:6px
-}
-
-.next-month{
-  background:var(--cream);
-  border-radius:var(--radius);
-  padding:20px;
-  margin:12px 0 34px
-}
-
-.next-month h2{
-  color:var(--green);
-  font-size:1.2rem;
-  margin:0 0 7px
-}
-
-.next-month p{
-  margin:0;
   color:var(--muted);
-  line-height:1.55
+  margin-top:5px
 }
+
+
+/* =========================
+   UTILITY ACTION CARDS
+========================= */
+
+.utility-section{
+  background:var(--cream);
+  padding:15px 20px 45px;
+}
+
+.utility-row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  max-width:1000px;
+  margin:0 auto;
+}
+
+.utility-card{
+  min-height:190px;
+  padding:28px 22px;
+  background:#fff;
+  border:1px solid rgba(45,80,22,.12);
+  border-radius:18px;
+  box-shadow:0 6px 20px rgba(25,40,20,.08);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  text-decoration:none;
+  color:var(--ink);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+
+.utility-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 13px 28px rgba(25,40,20,.14);
+  border-color:rgba(45,80,22,.35);
+}
+
+.utility-card:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:4px;
+}
+
+.utility-card .icon{
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  background:#edf3e8;
+  color:var(--green);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  margin-bottom:15px;
+}
+
+.utility-card strong{
+  font-size:1.15rem;
+  color:var(--green);
+}
+
+.utility-card p{
+  margin:8px 0 15px;
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1.5;
+}
+
+.utility-card .utility-action{
+  display:inline-block;
+  background:var(--green);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:9px;
+  font-size:.88rem;
+  font-weight:700;
+}
+
+.utility-card:hover .utility-action{
+  background:var(--green2);
+}
+
+@media(max-width:700px){
+  .utility-row{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .utility-card{
+    min-height:175px;
+    padding:24px 18px;
+  }
+}
+
+
+/* =========================
+   ACCOMMODATION
+========================= */
+
+.rooms-section{
+  background:#eef3ee
+}
+
+.rooms-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  max-width:1100px;
+  margin:auto
+}
+
+.room-card{
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  text-align:center
+}
+
+.room-card img{
+  width:100%;
+  height:195px;
+  object-fit:cover
+}
+
+.room-card-content{
+  padding:20px
+}
+
+.room-card h3{
+  margin:0 0 9px;
+  font-size:1.25rem
+}
+
+.room-card p{
+  margin:0 0 18px;
+  color:#555;
+  line-height:1.5;
+  font-size:.94rem
+}
+
+.rooms-btn{
+  display:inline-block;
+  background:var(--green);
+  color:#fff;
+  padding:11px 18px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:700
+}
+
+
+/* =========================
+   JOURNAL
+========================= */
+
+.journal-section{
+  background:#fff
+}
+
+.journal-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  max-width:1050px;
+  margin:auto
+}
+
+.blog-card{
+  background:#f7f8f5;
+  border-radius:18px;
+  overflow:hidden;
+  text-align:left;
+  border:1px solid rgba(0,0,0,.06);
+  box-shadow:var(--shadow);
+  text-decoration:none;
+  color:var(--ink);
+  display:flex;
+  flex-direction:column;
+  min-height:100%;
+  transition:transform .22s ease,box-shadow .22s ease
+}
+
+.blog-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 14px 30px rgba(25,40,20,.15)
+}
+
+.blog-image{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  display:block;
+  background:linear-gradient(135deg,#dfe7d9,#f3f5ef)
+}
+
+.blog-image-placeholder{
+  width:100%;
+  height:210px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  background:linear-gradient(135deg,#dfe7d9,#f3f5ef);
+  color:var(--green);
+  font-weight:700;
+  font-size:1.05rem
+}
+
+.blog-content{
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  flex:1
+}
+
+.blog-date{
+  font-size:.76rem;
+  color:var(--gold);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  margin-bottom:8px
+}
+
+.blog-card h3{
+  margin:0 0 9px;
+  font-size:1.2rem;
+  line-height:1.3
+}
+
+.blog-card p{
+  color:#555;
+  line-height:1.5;
+  margin:0 0 16px;
+  font-size:.94rem
+}
+
+.blog-read{
+  margin-top:auto;
+  color:var(--green);
+  font-weight:700;
+  font-size:.92rem
+}
+
+.journal-wrap{
+  text-align:center
+}
+
+.journal-link{
+  display:inline-block;
+  margin-top:26px;
+  background:var(--green);
+  color:#fff;
+  padding:11px 20px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:700
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-banner{
+  background:linear-gradient(135deg,#2e472e,#1e2b1e);
+  color:#f4f4f4;
+  padding:46px 25px;
+  border-radius:18px;
+  margin:0 auto;
+  max-width:1200px;
+  text-align:center
+}
+
+.about-banner p{
+  max-width:720px;
+  margin:0 auto 20px;
+  line-height:1.6
+}
+
+.about-banner .journal-link{
+  background:#fff;
+  color:var(--green);
+  margin-top:0
+}
+
+
+/* =========================
+   FOOTER
+========================= */
 
 footer{
-  text-align:center;
-  padding:24px 18px 18px;
-  background:#263a20;
+  background:#222;
   color:#fff;
-  font-size:.85rem
+  text-align:center;
+  padding:24px 20px;
+  margin-top:0;
+  font-size:.9rem
 }
-
-footer a{color:#fff}
 
 .footer-links{
   display:flex;
   justify-content:center;
+  gap:20px;
   flex-wrap:wrap;
-  gap:18px;
-  margin-bottom:14px
+  margin-bottom:10px
 }
 
-.footer-links a{text-decoration:none}
+.footer-links a{
+  color:#fff;
+  text-decoration:none;
+  opacity:.9
+}
+
+
+/* =========================
+   BOTTOM NAV
+========================= */
 
 .bottom-nav{
   position:fixed;
   bottom:0;
   left:0;
-  right:0;
+  width:100%;
+  background:rgba(255,255,255,.96);
+  display:flex;
+  justify-content:space-around;
+  box-shadow:0 -4px 16px rgba(0,0,0,.10);
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom));
   z-index:1000;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  background:#fff;
-  border-top:1px solid #e2e6df;
-  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
-  box-shadow:0 -4px 18px rgba(0,0,0,.08)
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px)
 }
 
 .bottom-nav a{
+  text-decoration:none;
+  color:#333;
+  font-size:.76rem;
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:3px;
-  text-decoration:none;
-  color:#667064;
-  font-size:.72rem;
+  gap:2px;
   font-weight:600;
-  padding:3px
+  min-width:64px
 }
 
-.bottom-nav a span:first-child{font-size:1.2rem}
-.bottom-nav a.active{color:var(--green)}
+.bottom-nav a span:first-child{
+  font-size:1.3rem
+}
 
-@media(max-width:650px){
-  .event-list{grid-template-columns:1fr}
-  .event-card img{height:205px}
-  .event-card img.weekly-poster{
-    height:auto;
-    max-height:560px
+
+/* =========================
+   BOOKING FAB
+========================= */
+
+.fab{
+  position:fixed;
+  bottom:calc(76px + env(safe-area-inset-bottom));
+  right:18px;
+  background:var(--green);
+  color:#fff;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  font-size:1.35rem;
+  box-shadow:0 8px 20px rgba(0,0,0,.22);
+  text-decoration:none;
+  z-index:1100
+}
+
+.fab-label{
+  font-size:.62rem;
+  font-weight:700
+}
+
+
+/* =========================
+   INSTALL CARD
+========================= */
+
+.install-card{
+  position:fixed;
+  bottom:92px;
+  left:50%;
+  transform:translateX(-50%);
+  width:calc(100% - 30px);
+  max-width:380px;
+  background:#fff;
+  border-radius:18px;
+  padding:16px;
+  box-shadow:0 14px 34px rgba(0,0,0,.22);
+  border:1px solid rgba(0,0,0,.05);
+  display:flex;
+  gap:14px;
+  align-items:center;
+  z-index:9999
+}
+
+.install-icon{
+  width:64px;
+  height:64px;
+  border-radius:14px;
+  flex-shrink:0
+}
+
+.install-content h3{
+  margin:0 0 6px;
+  font-size:1rem
+}
+
+.install-content p{
+  margin:0 0 12px;
+  font-size:.88rem;
+  line-height:1.4;
+  color:#555
+}
+
+.install-btn{
+  background:var(--green);
+  color:#fff;
+  border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+  width:100%
+}
+
+.install-close{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:none;
+  border:none;
+  font-size:1rem;
+  cursor:pointer;
+  color:#888
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1000px){
+
+  .actions-grid{
+    grid-template-columns:repeat(3,1fr)
   }
-  .hero{padding:40px 18px}
-  .weekly-section{padding:17px}
+
+  .pubs-grid{
+    grid-template-columns:repeat(3,1fr)
+  }
+
 }
+
+
+@media(max-width:700px){
+
+  header{
+    min-height:390px;
+    padding-bottom:38px
+  }
+
+  .actions-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:12px
+  }
+
+  .action-card{
+    min-height:112px
+  }
+
+  .pubs-grid{
+    grid-template-columns:repeat(2,1fr)
+  }
+
+  .pub-tile img{
+    height:150px
+  }
+
+  .rooms-grid,
+  .journal-grid{
+    grid-template-columns:1fr
+  }
+
+  .utility-row{
+    grid-template-columns:1fr
+  }
+
+  section{
+    padding:34px 16px
+  }
+
+  .global-notice span{
+    display:block
+  }
+
+  .fab{
+    right:14px
+  }
+
+  .blog-image,
+  .blog-image-placeholder{
+    height:200px
+  }
+
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+  *,
+  *:before,
+  *:after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important
+  }
+
+}
+
 </style>
+
 </head>
+
 
 <body>
 
-<div class="topbar">
-  <a class="brand" href="home.html">COUNTRY INNS</a>
-  <a class="back-link" href="home.html">← Home</a>
-</div>
 
-<header class="hero">
-  <div class="eyebrow">Across all our pubs</div>
-  <h1>What's Happening<br>This Month</h1>
-  <p>Events, special occasions and reasons to get together at Country Inns.</p>
-  <div class="month-pill" id="month-label">December 2026</div>
-</header>
+<!-- =========================
+     SPLASH SCREEN
+========================= -->
 
-<main class="container">
+<div id="app-splash" aria-hidden="true">
 
-  <section class="intro">
-    <h2>There's always something to look forward to</h2>
-    <p>Take a look at what's coming up across our pubs, from special events to regular weekly activities.</p>
-  </section>
+  <div class="splash-content">
 
-  <!-- CURRENT MONTH EVENTS -->
-  <section class="month-section" aria-label="Events this month">
+    <img
+      class="splash-logo"
+      src="/countryinns-pwa/icons/icon-192x192.png"
+      alt=""
+    >
 
-    <h2 class="month-heading" id="current-heading">December 2026 Events</h2>
-    <p class="month-description">What's happening across Country Inns this month.</p>
+    <p class="splash-title">
+      COUNTRY INNS
+    </p>
 
-    <div class="pub-filter">
-      <label for="monthly-pub-filter">Show events at:</label>
-      <select id="monthly-pub-filter">
-        <option value="all">All Pubs</option>
-        <option value="lamb-inn">The Lamb Inn</option>
-        <option value="fighting-cocks">The Fighting Cocks</option>
-        <option value="bold-forester">The Bold Forester</option>
-        <option value="royal-oak">The Royal Oak</option>
-        <option value="new-forest-inn">The New Forest Inn</option>
-        <option value="trusty-servant">The Trusty Servant</option>
-        <option value="woolpack">The Woolpack</option>
-        <option value="rockingham-arms">The Rockingham Arms</option>
-      </select>
+    <p class="splash-subtitle">
+      THE NEW FOREST
+    </p>
+
+    <div
+      class="splash-loader"
+      aria-hidden="true">
     </div>
-
-    <div class="event-list" id="current-events"></div>
-
-    <div class="empty-note filter-empty" id="current-empty" hidden>
-      <strong id="current-empty-title">Nothing confirmed just yet.</strong>
-      <span id="current-empty-message">Keep checking back for upcoming events across our pubs.</span>
-    </div>
-
-  </section>
-
-  <!-- REGULAR WEEKLY EVENTS -->
-  <section class="weekly-section" aria-label="Regular weekly events">
-
-    <h2 class="month-heading">Regular Weekly Events</h2>
-    <p class="month-description">Activities and get-togethers happening regularly at our pubs. Come along and join in!</p>
-
-    <div class="pub-filter">
-      <label for="weekly-pub-filter">Show weekly events at:</label>
-      <select id="weekly-pub-filter">
-        <option value="all">All Pubs</option>
-        <option value="lamb-inn">The Lamb Inn</option>
-        <option value="fighting-cocks">The Fighting Cocks</option>
-        <option value="bold-forester">The Bold Forester</option>
-        <option value="royal-oak">The Royal Oak</option>
-        <option value="new-forest-inn">The New Forest Inn</option>
-        <option value="trusty-servant">The Trusty Servant</option>
-        <option value="woolpack">The Woolpack</option>
-        <option value="rockingham-arms">The Rockingham Arms</option>
-      </select>
-    </div>
-
-    <div class="event-list" id="weekly-events">
-
-      <!-- THE TRUSTY SERVANT - LINE DANCING -->
-      <article class="event-card" data-pub="trusty-servant">
-
-        <img src="Events/Trusty step n stomp.jpeg"
-             alt="Step 'n Stomp beginner line dancing at The Trusty Servant"
-             loading="lazy">
-
-        <div class="event-body">
-
-          <span class="weekly-label">Every Wednesday · 12 noon</span>
-
-          <h3>Beginner Line Dancing</h3>
-
-          <p class="event-pub">The Trusty Servant · Minstead</p>
-
-          <p>Come along and give line dancing a go with Clare from Step ’n Stomp Line Dancing. A fun, friendly beginner class – no previous experience needed.</p>
-
-          <p><strong>£7 per person</strong>, pay as you go. Loyalty scheme: your 10th class is free.</p>
-
-          <a class="btn btn-secondary" href="tel:02380812137">Call to Book · 02380 812137</a>
-
-        </div>
-      </article>
-
-      <!-- THE LAMB INN - WEEKLY CURRY NIGHT -->
-      <article class="event-card" data-pub="lamb-inn">
-
-        <img src="Events/Updated curry night menu.png"
-             alt="Curry Night Thursdays at The Lamb Inn, Nomansland"
-             loading="lazy">
-
-        <div class="event-body">
-
-          <span class="weekly-label">Every Thursday</span>
-
-          <h3>Curry Night Thursdays</h3>
-
-          <p class="event-pub">The Lamb Inn · Nomansland</p>
-
-          <p>Join us every Thursday for Curry Night. Choose from Korma, Madras, Tikka Masala or our Chickpea and Spinach Curry (VE). All main curries are served with basmati rice, mango chutney and popadom.</p>
-
-          <p><strong>Main curries from £17.99.</strong> Choose chicken at no extra cost, beef for £2.50 extra or prawns for £4 extra. Naan bread, onion bhaji and saag aloo are also available as extras.</p>
-
-          <div class="event-actions">
-            <a class="btn" href="https://www.thelambnomansland.co.uk/food/#restaurant_form" target="_blank" rel="noopener">Book Online</a>
-            <a class="btn btn-secondary" href="tel:01794331331">Call to Book · 01794 331331</a>
-          </div>
-
-        </div>
-      </article>
-
-    </div>
-
-    <div class="empty-note filter-empty" id="weekly-empty" hidden>
-      <strong>No regular weekly events found for this pub.</strong>
-      Try selecting All Pubs or another pub.
-    </div>
-
-  </section>
-
-  <!-- NEXT MONTH PREVIEW -->
-  <section class="next-month" id="next-month-section">
-
-    <h2 id="next-heading">Looking Ahead to January 2027</h2>
-    <p id="next-description">Here's a little preview of what's coming up next month.</p>
-
-    <div class="event-list" id="next-events"></div>
-
-    <div class="empty-note" id="next-empty" hidden>
-      <strong id="next-empty-title">No events announced just yet.</strong>
-      <span id="next-empty-message">Check back soon for more news and events.</span>
-    </div>
-
-  </section>
-
-  <!--
-  =====================================================
-  COUNTRY INNS EVENT LIST - MONTHLY UPDATE INSTRUCTIONS
-  =====================================================
-
-  Add confirmed one-off events inside the event-source section.
-
-  For each event:
-  1. Copy an existing article.
-  2. Change data-date to the event's START DATE (YYYY-MM-DD).
-  3. Change the poster image path, date, title, pub and description.
-  4. Update the booking link or telephone number.
-  5. Keep the image inside the Events folder.
-
-  The page automatically displays events for this month
-  and next month, sorting them by date.
-
-  Events further ahead remain in this source list until
-  their month is due.
-
-  Regular weekly activities belong in the weekly section.
-
-  =====================================================
-  -->
-
-  <div id="event-source" hidden>
-
-    <!-- ========================================= -->
-    <!-- DECEMBER 2026 - COUNTRY INNS -->
-    <!-- ========================================= -->
-
-    <article class="event-card" data-date="2026-12-31" data-pub="all">
-
-      <img src="Country Inns New Year.png"
-           alt="New Year 2027 celebrations at Country Inns"
-           loading="lazy">
-
-      <div class="event-body">
-
-        <span class="event-date">Thursday 31st December · New Year's Eve</span>
-
-        <h3>New Year 2027 🥂</h3>
-
-        <p class="event-pub">Across all eight Country Inns pubs</p>
-
-        <p>Welcome 2027 with good food, great company and a warm Country Inns welcome.</p>
-
-        <p>Celebrate the New Year with us at one of our eight pubs. Whether you're planning a special meal or simply looking forward to raising a glass, we'd love to see you!</p>
-
-        <a class="btn" href="booking.html">🥂 Join Us for the New Year</a>
-
-      </div>
-    </article>
-
-
-    <!-- ========================================= -->
-    <!-- DECEMBER 2026 - THE WOOLPACK -->
-    <!-- ========================================= -->
-
-    <article class="event-card" data-date="2026-12-31" data-pub="woolpack">
-
-      <img src="Events/Woolpack-new-year-party-print-002.png"
-           alt="New Year's Eve Fancy Dress Party at The Woolpack"
-           loading="lazy">
-
-      <div class="event-body">
-
-        <span class="event-date">Thursday 31st December · New Year's Eve</span>
-
-        <h3>New Year's Eve Fancy Dress Party</h3>
-
-        <p class="event-pub">The Woolpack · Sopley</p>
-
-        <p>See in the New Year with a night of music, good company and plenty of festive fun! Come dressed as a character or figure from your favourite era. No ticket required and no charge to attend.</p>
-
-        <p>Choose the music, join us for dinner or simply pop in for a drink. Charity donations are welcome.</p>
-
-        <p><strong>Fancy dress encouraged – all eras welcome!</strong></p>
-
-      </div>
-    </article>
-
-
-    <!-- ========================================= -->
-    <!-- JANUARY 2027 - THE FIGHTING COCKS -->
-    <!-- ========================================= -->
-
-    <article class="event-card" data-date="2027-01-03" data-pub="fighting-cocks">
-
-      <img src="Events/Morning Rev Jan 2027.jpg"
-           alt="The Morning Rev Cars N Coffee at The Fighting Cocks"
-           loading="lazy">
-
-      <div class="event-body">
-
-        <span class="event-date">Sunday 3rd January · 8:30–10:30am</span>
-
-        <h3>The Morning Rev – Cars N Coffee</h3>
-
-        <p class="event-pub">The Fighting Cocks · Godshill</p>
-
-        <p>Join us for The Morning Rev, a morning of great cars, good coffee and great company, sponsored by Poole Alloy Wheels.</p>
-
-        <p>This is a ticketed event. <strong>Free tickets are available through Eventbrite.</strong></p>
-
-        <p>Trophies will be awarded for Show Stopper, Stand Out Colour and Most Unique.</p>
-
-      </div>
-    </article>
-
-
-    <!-- ========================================= -->
-    <!-- JANUARY 2027 - THE LAMB INN -->
-    <!-- ========================================= -->
-
-    <article class="event-card" data-date="2027-01-07" data-pub="lamb-inn">
-
-      <img src="Events/Lamb Music Quiz Night Jan 2027jpeg.jpeg"
-           alt="Rock 'n' Roll Music Quiz at The Lamb Inn"
-           loading="lazy">
-
-      <div class="event-body">
-
-        <span class="event-date">Thursday 7th January · 7pm</span>
-
-        <h3>Rock 'n' Roll Music Quiz</h3>
-
-        <p class="event-pub">The Lamb Inn · Nomansland</p>
-
-        <p>Get ready to turn up the volume! Join us at The Lamb for our next Rock 'n' Roll Music Quiz Night. Put your music knowledge to the test, gather your team and enjoy a brilliant night of classic tunes, friendly competition and plenty of fun.</p>
-
-        <p><strong>Extra points</strong> if you wear a band T-shirt! The quiz starts at 7pm.</p>
-
-        <div class="event-actions">
-          <a class="btn" href="https://www.thelambnomansland.co.uk/" target="_blank" rel="noopener">Book Online</a>
-          <a class="btn btn-secondary" href="tel:01794331331">Call to Book · 01794 331331</a>
-        </div>
-
-      </div>
-    </article>
-
-
-    <!-- ========================================= -->
-    <!-- JANUARY 2027 - THE WOOLPACK -->
-    <!-- ========================================= -->
-
-    <article class="event-card" data-date="2027-01-19" data-pub="woolpack">
-
-      <img src="Events/Woolpack January Pottery.jpeg"
-           alt="January Pottery Clay Class - Make a Hedgehog at The Woolpack"
-           loading="lazy">
-
-      <div class="event-body">
-
-        <span class="event-date">Tuesday 19th January · 7–9pm</span>
-
-        <h3>Make a Hedgehog – Pottery Clay Class</h3>
-
-        <p class="event-pub">The Woolpack · Sopley</p>
-
-        <p>Blow off the January blues and get creative with us! Join us for a fun, relaxed pottery clay evening where you'll make your very own adorable hedgehog. A simple clay make suitable for all levels, so whether you're a beginner or have tried pottery before, everyone is welcome.</p>
-
-        <p><strong>£30 per person.</strong> Come along, play with clay and enjoy a fun creative evening.</p>
-
-        <p>Ask at the bar to book your tickets.</p>
-
-      </div>
-    </article>
-
-
-    <!-- ========================================= -->
-    <!-- JANUARY 2027 - THE ROCKINGHAM ARMS -->
-    <!-- ========================================= -->
-
-    <article class="event-card" data-date="2027-01-26" data-pub="rockingham-arms">
-
-      <img src="Events/RA January 2027 Pottery Class.jpg"
-           alt="January Pottery Clay Class - Make a Highland Cow at The Rockingham Arms"
-           loading="lazy">
-
-      <div class="event-body">
-
-        <span class="event-date">Tuesday 26th January · 7–9pm</span>
-
-        <h3>Make a Highland Cow – Pottery Clay Class</h3>
-
-        <p class="event-pub">The Rockingham Arms · West Wellow</p>
-
-        <p>Fancy a creative evening? Come and join us for a fun pottery clay class and make your very own Highland Cow! A simple clay make for all levels, so no previous experience is needed.</p>
-
-        <p>Blow off the January blues, have a play with clay and enjoy a relaxed, creative evening.</p>
-
-        <p><strong>£30 per person.</strong> Ask at the bar to book your tickets.</p>
-
-      </div>
-    </article>
-
-
-    <!-- ========================================= -->
-    <!-- FEBRUARY 2027 - THE FIGHTING COCKS -->
-    <!-- ========================================= -->
-
-    <article class="event-card" data-date="2027-02-02" data-pub="fighting-cocks">
-
-      <img src="Events/FC Donkey Pottery Night Feb 2027.png"
-           alt="Make a Donkey pottery clay event at The Fighting Cocks"
-           loading="lazy">
-
-      <div class="event-body">
-
-        <span class="event-date">Tuesday 2nd February · 7–9pm</span>
-
-        <h3>Make a Donkey – Pottery Clay Evening</h3>
-
-        <p class="event-pub">The Fighting Cocks</p>
-
-        <p>Fancy getting creative? Join us for a fun, friendly evening making your very own donkey from terracotta clay. Whether you're a complete beginner or a seasoned crafter, everyone is welcome. Come along, have a play with clay and enjoy a relaxed creative evening.</p>
-
-        <p><strong>£30 per person.</strong> Ask at the bar to book your tickets.</p>
-
-      </div>
-    </article>
 
   </div>
 
-</main>
+</div>
 
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header>
+
+  <div class="hero-inner">
+
+    <div class="hero-kicker">
+      8 pubs • New Forest • Hampshire
+    </div>
+
+    <h1>
+      Your New Forest Pubs
+    </h1>
+
+    <h2>
+      Great food • Great drinks • Great places
+    </h2>
+
+    <h3>
+      Discover your local Country Inn
+    </h3>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     GLOBAL NOTICE
+========================= -->
+
+<div class="global-notice">
+
+  🎄 Christmas &amp; New Year at Country Inns 🎄
+
+  <span>
+    Celebrate the festive season with great food, drinks
+    and a warm welcome at your local Country Inn.
+  </span>
+
+  <span>
+    <strong>We look forward to welcoming you!</strong>
+  </span>
+
+</div>
+
+
+<!-- =========================
+     QUICK ACTIONS
+========================= -->
+
+<section
+  class="actions-section"
+  id="actions"
+>
+
+  <div class="section-inner">
+
+    <div class="section-heading">
+
+      <h2>
+        What would you like to do?
+      </h2>
+
+      <p>
+        Everything you need for your next visit,
+        all in one place.
+      </p>
+
+    </div>
+
+
+    <div class="actions-grid">
+
+
+      <!-- BOOK -->
+
+      <a
+        class="action-card"
+        href="booking.html"
+      >
+
+        <span class="action-icon">
+          🍽️
+        </span>
+
+        <strong>
+          Book a Table
+        </strong>
+
+        <small>
+          Reserve your next meal
+        </small>
+
+      </a>
+
+
+      <!-- WHAT'S ON -->
+
+      <a
+        class="action-card"
+        href="whats-on.html"
+      >
+
+        <span class="action-icon">
+          🎉
+        </span>
+
+        <strong>
+          What's On
+        </strong>
+
+        <small>
+          Events &amp; promotions
+        </small>
+
+      </a>
+
+
+      <!-- FOOD & DRINK -->
+
+      <a
+        class="action-card"
+        href="chooseyourpub.html"
+      >
+
+        <span class="action-icon">
+          🍺
+        </span>
+
+        <strong>
+          Food &amp; Drink
+        </strong>
+
+        <small>
+          Choose your pub &amp; menus
+        </small>
+
+      </a>
+
+
+      <!-- STAY -->
+
+      <a
+        class="action-card"
+        href="stay-with-us.html"
+      >
+
+        <span class="action-icon">
+          🛏️
+        </span>
+
+        <strong>
+          Stay With Us
+        </strong>
+
+        <small>
+          New Forest accommodation
+        </small>
+
+      </a>
+
+
+      <!-- DISCOVER OUR PUBS -->
+
+      <a
+        class="action-card"
+        href="discover-pubs.html"
+      >
+
+        <span class="action-icon">
+          🏡
+        </span>
+
+        <strong>
+          Discover Our Pubs
+        </strong>
+
+        <small>
+          Discover 8 welcoming country pubs, each with its own character, charm and something special to enjoy.
+        </small>
+
+      </a>
+
+
+      <!-- JOURNAL -->
+
+      <a
+        class="action-card"
+        href="https://countryinnsnewforest.blogspot.com/"
+      >
+
+        <span class="action-icon">
+          📰
+        </span>
+
+        <strong>
+          Country Inns Journal
+        </strong>
+
+        <small>
+          Food • pubs • people • places
+        </small>
+
+      </a>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     WHAT'S ON
+========================= -->
+
+<section
+  class="feature-section"
+  id="whats-on"
+>
+
+  <div class="section-inner">
+
+    <div class="section-heading">
+
+      <h2>
+        At every Country Inns
+      </h2>
+
+      <p>
+        Highlights and seasonal reasons to visit
+        your local pub.
+      </p>
+
+    </div>
+
+
+    <div class="events-scroll">
+
+
+      <!-- CHRISTMAS & NEW YEAR -->
+
+      <div class="event-card">
+
+        <img
+          src="Country Inns New Year.png"
+          alt="New Year at Country Inns"
+          loading="lazy"
+        >
+
+        <div class="event-card-body">
+
+          <h3>
+            New Year 2027 🥂
+          </h3>
+
+          <p>
+            Welcome 2027 with good food, great company and a warm Country Inns welcome.
+            Celebrate the New Year with us at one of our eight pubs.
+            We'd love to see you!
+          </p>
+
+          <a
+            href="booking.html"
+            class="btn"
+          >
+            🥂 Join Us for the New Year
+          </a>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- THE FIGHTING COCKS - POTTERY CLASS -->
+
+      <div class="event-card">
+
+        <img
+          src="FC Donkey Pottery Night Feb 2027.webp"
+          alt="February Fun Pottery Clay Event at The Fighting Cocks - Make a Donkey"
+          loading="lazy"
+        >
+
+        <div class="event-card-body">
+
+          <h3>
+            February Fun Pottery Clay Event – The Fighting Cocks
+          </h3>
+
+          <p>
+            Get creative at our fun, friendly terracotta clay workshop!
+            Make your own donkey in a relaxed evening suitable for all levels.
+            No experience needed – just come along and enjoy playing with clay.
+          </p>
+
+          <p>
+            <strong>Tuesday 2nd February 2027</strong><br>
+            7pm – 9pm<br>
+            <strong>£30 per person</strong>
+          </p>
+
+          <p>
+            Ask at the bar at The Fighting Cocks to book your tickets.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- GIFT VOUCHERS -->
+
+      <div class="event-card">
+
+        <img
+          src="Country Inns Voucher.jpg"
+          alt="Discover Our Pubs"
+          loading="lazy"
+        >
+
+        <div class="event-card-body">
+
+          <h3>
+            Gift Vouchers
+          </h3>
+
+          <p>
+            The perfect gift to enjoy all year round at any Country Inns pub.
+          </p>
+
+          <a
+            href="Voucher.html"
+            class="btn"
+          >
+            Learn More
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- SEASONAL SPECIALS -->
+
+      <div class="event-card">
+
+        <img
+          src="Seasonal Specials.png"
+          alt="Seasonal Specials"
+          loading="lazy"
+        >
+
+        <div class="event-card-body">
+
+          <h3>
+            Seasonal Specials
+          </h3>
+
+          <p>
+            Menus inspired by the changing seasons
+            of the New Forest.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- SUNDAY ROASTS -->
+
+      <div class="event-card">
+
+        <img
+          src="Roast Pork.jpg"
+          alt="Sunday Roast"
+          loading="lazy"
+        >
+
+        <div class="event-card-body">
+
+          <h3>
+            Sunday Roasts
+          </h3>
+
+          <p>
+            Traditional roasts with all the trimmings,
+            every Sunday.
+          </p>
+
+          <a
+            href="booking.html"
+            class="btn"
+          >
+            Book Sunday Lunch
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- DOG FRIENDLY -->
+
+      <div class="event-card">
+
+        <img
+          src="Dog Friendly.jpg"
+          alt="Dog Friendly Country Inns"
+          loading="lazy"
+        >
+
+        <div class="event-card-body">
+
+          <h3>
+            Dog Friendly
+          </h3>
+
+          <p>
+            Four-legged friends are welcome
+            at all our pubs.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- POURING QUALITY -->
+
+      <div class="event-card">
+
+        <img
+          src="Local Ales & Fine Wines.png"
+          alt="Local ales and fine wines"
+          loading="lazy"
+        >
+
+        <div class="event-card-body">
+
+          <h3>
+            Pouring Quality
+          </h3>
+
+          <p>
+            Local ales and carefully chosen wines
+            at every pub.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- PROUDLY LOCAL -->
+
+      <div class="event-card">
+
+        <img
+          src="proudly local.png"
+          alt="Proudly Local"
+          loading="lazy"
+        >
+
+        <div class="event-card-body">
+
+          <h3>
+            Proudly Local
+          </h3>
+
+          <p>
+            Supporting local producers across
+            the New Forest.
+          </p>
+
+          <a
+            href="local.html"
+            class="btn"
+          >
+            Discover Our Partners
+          </a>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     FIND A PUB & FEEDBACK
+========================= -->
+
+<section class="utility-section">
+
+  <div class="utility-row">
+
+    <a
+      class="utility-card"
+      href="find-us.html"
+      aria-label="Find your nearest Country Inns pub"
+    >
+
+      <span class="icon" aria-hidden="true">
+        📍
+      </span>
+
+      <strong>
+        Find Your Nearest Pub
+      </strong>
+
+      <p>
+        Discover the Country Inns pub closest to you
+        and get directions for your visit.
+      </p>
+
+      <span class="utility-action">
+        Find a Pub →
+      </span>
+
+    </a>
+
+
+    <a
+      class="utility-card"
+      href="feedback.html"
+      aria-label="Give feedback about your Country Inns experience"
+    >
+
+      <span class="icon" aria-hidden="true">
+        💬
+      </span>
+
+      <strong>
+        Give Us Your Feedback
+      </strong>
+
+      <p>
+        We would love to hear about your experience
+        and what you think of our pubs.
+      </p>
+
+      <span class="utility-action">
+        Share Your Feedback →
+      </span>
+
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     CHRISTMAS & NEW YEAR ANNOUNCEMENT
+========================= -->
+
+<style>
+
+  .christmas-announcement {
+    background: linear-gradient(145deg, #2d5016, #416b27);
+    color: #ffffff;
+    padding: 25px 22px;
+    margin: 25px 15px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+
+  .christmas-announcement h2 {
+    color: #f5df9b;
+    font-size: 22px;
+    line-height: 1.35;
+    margin: 0 0 18px;
+  }
+
+  .christmas-announcement p {
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0 0 13px;
+  }
+
+  .christmas-announcement .christmas-highlight {
+    color: #f5df9b;
+    font-weight: bold;
+  }
+
+  .christmas-announcement .christmas-ending {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 600px) {
+    .christmas-announcement {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 30px 35px;
+    }
+  }
+
+</style>
+
+
+<section class="christmas-announcement">
+
+  <h2>
+    🎄 Christmas &amp; New Year at Country Inns 🎄
+  </h2>
+
+  <p>
+    Christmas is here! Whether you're spending time
+    with family, catching up with friends or simply
+    fancying a good pub meal, we'd love to see you.
+  </p>
+
+  <p>
+    Join us over Christmas, Boxing Day and the New Year
+    for good food, great drinks and a warm welcome.
+  </p>
+
+  <p>
+    And <span class="christmas-highlight">we're serving food all day!</span>
+    No afternoon break, just good food whenever you're
+    ready to eat.
+  </p>
+
+  <p>
+    Planning a visit? Check the festive opening hours
+    for your local pub before setting off.
+  </p>
+
+  <p class="christmas-ending">
+    From everyone at Country Inns, we wish you
+    a very Merry Christmas and a Happy New Year! ❤️
+  </p>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section>
+
+  <div class="about-banner">
+
+    <h2>
+      About Country Inns
+    </h2>
+
+    <p>
+      Welcoming pubs across the New Forest,
+      sharing a passion for great food, local produce
+      and genuine hospitality.
+    </p>
+
+    <a
+      href="about.html"
+      class="journal-link"
+    >
+      Read More
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
 
   <div class="footer-links">
-    <a href="home.html">Home</a>
-    <a href="discover-pubs.html">Discover our Pubs</a>
-    <a href="booking.html">Book</a>
-    <a href="https://countryinnsnewforest.blogspot.com/">Journal</a>
+
+    <a href="about.html">
+      About
+    </a>
+
+    <a href="find-us.html">
+      Find a Pub
+    </a>
+
+    <a href="booking.html">
+      Book
+    </a>
+
+    <a href="feedback.html">
+      Feedback
+    </a>
+
+    <a href="https://countryinnsnewforest.blogspot.com/">
+      Journal
+    </a>
+
   </div>
 
-  <p>© <span id="current-year">2026</span> Country Inns. Proudly serving the New Forest.</p>
+  <p>
+    ©
+    <span id="current-year">
+      2026
+    </span>
+    Country Inns.
+    Proudly serving the New Forest.
+  </p>
 
 </footer>
 
 
-<nav class="bottom-nav" aria-label="App navigation">
+<!-- =========================
+     FLOATING BOOK BUTTON
+========================= -->
+
+<a
+  href="booking.html"
+  class="fab"
+  aria-label="Book a Table"
+>
+
+  <span class="fab-icon">
+    📅
+  </span>
+
+  <span class="fab-label">
+    Book
+  </span>
+
+</a>
+
+
+<!-- =========================
+     BOTTOM NAVIGATION
+========================= -->
+
+<nav
+  class="bottom-nav"
+  aria-label="App navigation"
+>
 
   <a href="home.html">
-    <span>🏠</span>
-    <span>Home</span>
+
+    <span>
+      🏠
+    </span>
+
+    <span>
+      Home
+    </span>
+
   </a>
+
 
   <a href="discover-pubs.html">
-    <span>🍴</span>
-    <span>Pubs</span>
+
+    <span>
+      🍴
+    </span>
+
+    <span>
+      Pubs
+    </span>
+
   </a>
 
-  <a class="active" href="whats-on.html">
-    <span>🎉</span>
-    <span>What's On</span>
+
+  <a href="whats-on.html">
+
+    <span>
+      🎉
+    </span>
+
+    <span>
+      What's On
+    </span>
+
   </a>
+
 
   <a href="booking.html">
-    <span>📅</span>
-    <span>Book</span>
+
+    <span>
+      📅
+    </span>
+
+    <span>
+      Book
+    </span>
+
   </a>
 
 </nav>
 
 
 <script>
-(function(){
 
-  var now = new Date();
+/* =========================================================
+   COUNTRY INNS PWA
+   MAIN JAVASCRIPT
+========================================================= */
 
-  var displayDate = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    1
-  );
 
-  var currentYear = displayDate.getFullYear();
-  var currentMonth = displayDate.getMonth();
+/* =========================
+   JOURNAL FEED
+========================= */
 
-  var nextMonthDate = new Date(
-    currentYear,
-    currentMonth + 1,
-    1
-  );
+document.addEventListener("DOMContentLoaded", function(){
 
-  var nextYear = nextMonthDate.getFullYear();
-  var nextMonth = nextMonthDate.getMonth();
+  const year =
+    document.getElementById("current-year");
 
-  var monthLabel = document.getElementById("month-label");
-  var yearLabel = document.getElementById("current-year");
-  var currentHeading = document.getElementById("current-heading");
-  var nextHeading = document.getElementById("next-heading");
+  if(year){
 
-  var currentEvents = document.getElementById("current-events");
-  var nextEvents = document.getElementById("next-events");
-
-  var currentEmpty = document.getElementById("current-empty");
-  var nextEmpty = document.getElementById("next-empty");
-
-  var nextSection = document.getElementById("next-month-section");
-
-  var monthOptions = {
-    month:"long",
-    year:"numeric"
-  };
-
-  var currentMonthName = displayDate.toLocaleDateString(
-    "en-GB",
-    monthOptions
-  );
-
-  var nextMonthName = nextMonthDate.toLocaleDateString(
-    "en-GB",
-    monthOptions
-  );
-
-  monthLabel.textContent = currentMonthName;
-  currentHeading.textContent = currentMonthName + " Events";
-  nextHeading.textContent = "Looking Ahead to " + nextMonthName;
-  yearLabel.textContent = currentYear;
-
-  var source = document.getElementById("event-source");
-
-  var events = Array.prototype.slice.call(
-    source.querySelectorAll(".event-card[data-date]")
-  );
-
-  function getEventDate(card){
-
-    var parts = card.getAttribute("data-date").split("-");
-
-    return new Date(
-      Number(parts[0]),
-      Number(parts[1])-1,
-      Number(parts[2])
-    );
+    year.textContent =
+      new Date().getFullYear();
 
   }
 
-  events.sort(function(a,b){
-    return getEventDate(a)-getEventDate(b);
-  });
+  loadJournalPosts();
 
-  var currentCount = 0;
-  var nextCount = 0;
+});
 
-  events.forEach(function(card){
 
-    var eventDate = getEventDate(card);
+/*
+ * Load the latest three Blogger posts.
+ *
+ * IMPORTANT:
+ * We use Blogger's JSON-in-script feed rather
+ * than the AllOrigins proxy.
+ *
+ * Blogger also supplies media$thumbnail.url
+ * which gives us a reliable post image.
+ */
 
-    var eventYear = eventDate.getFullYear();
-    var eventMonth = eventDate.getMonth();
+function loadJournalPosts(){
+
+  const target =
+    document.getElementById("blog-posts");
+
+  if(!target){
+
+    return;
+
+  }
+
+
+  const callbackName =
+    "countryInnsJournal_" +
+    Date.now();
+
+
+  let script = null;
+
+
+  /*
+   * Blogger JSONP callback.
+   */
+
+  window[callbackName] =
+    function(data){
+
+      try{
+
+        const entries =
+          data &&
+          data.feed &&
+          data.feed.entry
+            ? data.feed.entry
+            : [];
+
+
+        if(!entries.length){
+
+          throw new Error(
+            "No Journal posts found"
+          );
+
+        }
+
+
+        target.innerHTML =
+          entries
+            .slice(0,3)
+            .map(function(post){
+
+              /*
+               * TITLE
+               */
+
+              const title =
+                post.title &&
+                post.title.$t
+                  ? post.title.$t
+                  : "Country Inns Journal";
+
+
+              /*
+               * LINK
+               */
+
+              const links =
+                post.link || [];
+
+
+              const alternate =
+                links.find(function(item){
+
+                  return item.rel === "alternate";
+
+                });
+
+
+              const link =
+                alternate &&
+                alternate.href
+                  ? alternate.href
+                  : "https://countryinnsnewforest.blogspot.com/";
+
+
+              /*
+               * DATE
+               */
+
+              let date = "";
+
+
+              if(
+                post.published &&
+                post.published.$t
+              ){
+
+                const parsedDate =
+                  new Date(
+                    post.published.$t
+                  );
+
+
+                if(!isNaN(parsedDate.getTime())){
+
+                  date =
+                    parsedDate.toLocaleDateString(
+                      "en-GB",
+                      {
+                        day:"numeric",
+                        month:"long",
+                        year:"numeric"
+                      }
+                    );
+
+                }
+
+              }
+
+
+              /*
+               * ARTICLE HTML
+               */
+
+              const html =
+                post.content &&
+                post.content.$t
+                  ? post.content.$t
+                  : (
+                      post.summary &&
+                      post.summary.$t
+                        ? post.summary.$t
+                        : ""
+                    );
+
+
+              /*
+               * IMAGE
+               */
+
+              const image =
+                getBloggerImage(
+                  post,
+                  html
+                );
+
+
+              /*
+               * EXCERPT
+               */
+
+              const text =
+                html
+                  .replace(
+                    /<script[\s\S]*?<\/script>/gi,
+                    " "
+                  )
+                  .replace(
+                    /<style[\s\S]*?<\/style>/gi,
+                    " "
+                  )
+                  .replace(
+                    /<[^>]*>/g,
+                    " "
+                  )
+                  .replace(
+                    /&nbsp;/gi,
+                    " "
+                  )
+                  .replace(
+                    /\s+/g,
+                    " "
+                  )
+                  .trim();
+
+
+              const excerpt =
+                text.length > 165
+                  ? text.slice(0,165) + "…"
+                  : text;
+
+
+              /*
+               * IMAGE HTML
+               */
+
+              let imageMarkup;
+
+
+              if(image){
+
+                imageMarkup = `
+
+                  <img
+                    class="blog-image"
+                    src="${escapeAttr(image)}"
+                    alt="${escapeAttr(title)}"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="journalImageFailed(this)"
+                  >
+
+                  <div
+                    class="blog-image-placeholder"
+                    style="display:none"
+                  >
+                    Country Inns Journal
+                  </div>
+
+                `;
+
+              }else{
+
+                imageMarkup = `
+
+                  <div class="blog-image-placeholder">
+                    Country Inns Journal
+                  </div>
+
+                `;
+
+              }
+
+
+              /*
+               * WHOLE CARD IS CLICKABLE
+               */
+
+              return `
+
+                <a
+                  class="blog-card"
+                  href="${escapeAttr(link)}"
+                  aria-label="Read ${escapeAttr(title)}"
+                >
+
+                  ${imageMarkup}
+
+                  <div class="blog-content">
+
+                    <div class="blog-date">
+                      ${escapeHtml(date)}
+                    </div>
+
+                    <h3>
+                      ${escapeHtml(title)}
+                    </h3>
+
+                    <p>
+                      ${escapeHtml(excerpt)}
+                    </p>
+
+                    <span class="blog-read">
+                      Read Story →
+                    </span>
+
+                  </div>
+
+                </a>
+
+              `;
+
+            })
+            .join("");
+
+
+      }catch(error){
+
+        console.log(
+          "Country Inns Journal error:",
+          error
+        );
+
+
+        showJournalFallback();
+
+      }
+
+
+      cleanup();
+
+    };
+
+
+  /*
+   * Blogger JSONP URL.
+   *
+   * No AllOrigins proxy is required.
+   */
+
+  const feedUrl =
+    "https://countryinnsnewforest.blogspot.com/feeds/posts/default" +
+    "?alt=json-in-script" +
+    "&max-results=3" +
+    "&callback=" +
+    encodeURIComponent(callbackName);
+
+
+  script =
+    document.createElement("script");
+
+
+  script.src =
+    feedUrl;
+
+
+  script.async =
+    true;
+
+
+  script.onerror =
+    function(){
+
+      console.log(
+        "Country Inns Journal feed could not be loaded."
+      );
+
+
+      showJournalFallback();
+
+
+      cleanup();
+
+    };
+
+
+  document.head.appendChild(
+    script
+  );
+
+
+  /*
+   * Clean up JSONP script.
+   */
+
+  function cleanup(){
+
+    try{
+
+      delete window[callbackName];
+
+    }catch(error){
+
+      window[callbackName] =
+        undefined;
+
+    }
+
 
     if(
-      eventYear === currentYear &&
-      eventMonth === currentMonth
+      script &&
+      script.parentNode
     ){
 
-      currentEvents.appendChild(card);
-      currentCount++;
+      script.parentNode.removeChild(
+        script
+      );
 
-    }else if(
-      eventYear === nextYear &&
-      eventMonth === nextMonth
+    }
+
+  }
+
+
+}
+
+
+/* =========================
+   BLOGGER IMAGE DETECTION
+========================= */
+
+function getBloggerImage(
+  post,
+  html
+){
+
+  /*
+   * -------------------------------------------------
+   * FIRST CHOICE
+   * Blogger's official thumbnail field.
+   * -------------------------------------------------
+   */
+
+  let image =
+    post &&
+    post.media$thumbnail &&
+    post.media$thumbnail.url
+      ? post.media$thumbnail.url
+      : "";
+
+
+  if(image){
+
+    return improveBloggerImageUrl(
+      image
+    );
+
+  }
+
+
+  /*
+   * -------------------------------------------------
+   * SECOND CHOICE
+   * Search article HTML.
+   * -------------------------------------------------
+   */
+
+  if(!html){
+
+    return "";
+
+  }
+
+
+  try{
+
+    const parser =
+      new DOMParser();
+
+
+    const doc =
+      parser.parseFromString(
+        html,
+        "text/html"
+      );
+
+
+    const img =
+      doc.querySelector("img");
+
+
+    if(!img){
+
+      return "";
+
+    }
+
+
+    /*
+     * Check all common image attributes.
+     */
+
+    image =
+      img.getAttribute("src")
+      ||
+      img.getAttribute("data-src")
+      ||
+      img.getAttribute("data-lazy-src")
+      ||
+      img.getAttribute("data-original")
+      ||
+      "";
+
+
+    /*
+     * Check srcset if necessary.
+     */
+
+    if(!image){
+
+      const srcset =
+        img.getAttribute("srcset")
+        ||
+        img.getAttribute("data-srcset")
+        ||
+        "";
+
+
+      if(srcset){
+
+        const first =
+          srcset
+            .split(",")
+            .map(function(item){
+
+              return item.trim();
+
+            })
+            .filter(Boolean)[0];
+
+
+        if(first){
+
+          image =
+            first
+              .split(/\s+/)[0];
+
+        }
+
+      }
+
+    }
+
+
+    /*
+     * Protocol-relative URL.
+     */
+
+    if(
+      image.startsWith("//")
     ){
 
-      nextEvents.appendChild(card);
-      nextCount++;
-
-    }
-
-  });
-
-
-  var monthlyFilter = document.getElementById("monthly-pub-filter");
-  var weeklyFilter = document.getElementById("weekly-pub-filter");
-
-  var weeklyEvents = document.getElementById("weekly-events");
-  var weeklyEmpty = document.getElementById("weekly-empty");
-
-
-  // =====================================================
-  // AUTOMATIC PUB FILTER FROM URL
-  // Example: whats-on.html?pub=fighting-cocks
-  // =====================================================
-
-  var urlParams = new URLSearchParams(window.location.search);
-  var requestedPub = urlParams.get("pub");
-
-  var validPubs = [
-    "lamb-inn",
-    "fighting-cocks",
-    "bold-forester",
-    "royal-oak",
-    "new-forest-inn",
-    "trusty-servant",
-    "woolpack",
-    "rockingham-arms"
-  ];
-
-  if(validPubs.indexOf(requestedPub) !== -1){
-    monthlyFilter.value = requestedPub;
-    weeklyFilter.value = requestedPub;
-  }
-
-
-  function filterEventCards(container, selectedPub){
-
-    var cards = container.querySelectorAll(".event-card");
-
-    var visibleCount = 0;
-
-    Array.prototype.forEach.call(cards,function(card){
-
-      var cardPub = card.getAttribute("data-pub") || "all";
-
-      var showCard =
-        selectedPub === "all" ||
-        cardPub === "all" ||
-        cardPub === selectedPub;
-
-      card.hidden = !showCard;
-
-      if(showCard){
-        visibleCount++;
-      }
-
-    });
-
-    return visibleCount;
-
-  }
-
-
-  function updateMonthlyEvents(){
-
-    var selectedPub = monthlyFilter.value;
-
-    var visibleCurrent = filterEventCards(
-      currentEvents,
-      selectedPub
-    );
-
-    var visibleNext = filterEventCards(
-      nextEvents,
-      selectedPub
-    );
-
-
-    currentEmpty.hidden = visibleCurrent > 0;
-
-    if(visibleCurrent === 0){
-
-      if(currentCount === 0){
-
-        document.getElementById("current-empty-title").textContent =
-          "Nothing confirmed just yet.";
-
-        document.getElementById("current-empty-message").textContent =
-          "Keep checking back for upcoming events across our pubs.";
-
-      }else{
-
-        document.getElementById("current-empty-title").textContent =
-          "No events found for this pub.";
-
-        document.getElementById("current-empty-message").textContent =
-          "Try selecting All Pubs or another pub.";
-
-      }
+      image =
+        "https:" + image;
 
     }
 
 
-    if(nextCount === 0){
-
-      nextEvents.hidden = true;
-      nextEmpty.hidden = false;
-
-      document.getElementById("next-empty-title").textContent =
-        "No events announced just yet.";
-
-      document.getElementById("next-empty-message").textContent =
-        "Check back soon for more news and events.";
-
-    }else{
-
-      nextEvents.hidden = visibleNext === 0;
-      nextEmpty.hidden = visibleNext > 0;
-
-      if(visibleNext === 0){
-
-        document.getElementById("next-empty-title").textContent =
-          "No upcoming events found for this pub.";
-
-        document.getElementById("next-empty-message").textContent =
-          "Try selecting All Pubs or another pub.";
-
-      }
-
-    }
-
-  }
-
-
-  function updateWeeklyEvents(){
-
-    var visibleWeekly = filterEventCards(
-      weeklyEvents,
-      weeklyFilter.value
+    return improveBloggerImageUrl(
+      image
     );
 
-    weeklyEmpty.hidden = visibleWeekly > 0;
+
+  }catch(error){
+
+    console.log(
+      "Blogger image extraction error:",
+      error
+    );
+
+
+    return "";
+
+  }
+
+}
+
+
+/* =========================
+   BLOGGER IMAGE URL
+========================= */
+
+function improveBloggerImageUrl(
+  url
+){
+
+  if(!url){
+
+    return "";
 
   }
 
 
-  monthlyFilter.addEventListener(
-    "change",
-    updateMonthlyEvents
+  /*
+   * Convert protocol-relative URL.
+   */
+
+  if(
+    url.startsWith("//")
+  ){
+
+    url =
+      "https:" + url;
+
+  }
+
+
+  /*
+   * Blogger thumbnail sizes such as:
+   *
+   * /s72-c/
+   * /s320/
+   * /s400/
+   *
+   * are replaced with a larger image size.
+   */
+
+  url =
+    url.replace(
+      /\/s\d+(?:-[^/]+)?(?=\/|$)/,
+      "/w800"
+    );
+
+
+  return url;
+
+}
+
+
+/* =========================
+   IMAGE ERROR HANDLER
+========================= */
+
+function journalImageFailed(
+  image
+){
+
+  if(!image){
+
+    return;
+
+  }
+
+
+  image.onerror =
+    null;
+
+
+  image.style.display =
+    "none";
+
+
+  const fallback =
+    image.nextElementSibling;
+
+
+  if(fallback){
+
+    fallback.style.display =
+      "flex";
+
+  }
+
+}
+
+
+/* =========================
+   JOURNAL FALLBACK
+========================= */
+
+function showJournalFallback(){
+
+  const target =
+    document.getElementById(
+      "blog-posts"
+    );
+
+
+  if(!target){
+
+    return;
+
+  }
+
+
+  target.innerHTML = `
+
+    <a
+      class="blog-card"
+      href="https://countryinnsnewforest.blogspot.com/"
+    >
+
+      <div class="blog-image-placeholder">
+        Country Inns Journal
+      </div>
+
+      <div class="blog-content">
+
+        <h3>
+          Country Inns Journal
+        </h3>
+
+        <p>
+          Discover food, pubs, people,
+          places and the New Forest.
+        </p>
+
+        <span class="blog-read">
+          Open the Journal →
+        </span>
+
+      </div>
+
+    </a>
+
+  `;
+
+}
+
+
+/* =========================
+   HTML ESCAPING
+========================= */
+
+function escapeHtml(
+  str
+){
+
+  return String(str).replace(
+    /[&<>'"]/g,
+    function(c){
+
+      return {
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        "'":"&#39;",
+        '"':"&quot;"
+
+      }[c];
+
+    }
   );
 
-  weeklyFilter.addEventListener(
-    "change",
-    updateWeeklyEvents
-  );
+}
 
 
-  updateMonthlyEvents();
-  updateWeeklyEvents();
+function escapeAttr(
+  str
+){
+
+  return escapeHtml(str);
+
+}
 
 
-  // Hide next-month preview if there are no events.
-  nextSection.hidden = nextCount === 0;
+/* =========================
+   GLOBAL ERROR HANDLER
+========================= */
 
-})();
-</script>
+window.addEventListener(
+  "error",
+  function(){
 
-</body>
-</html>
+    document.body.classList.add(
+      "loaded"
+    );
+
+  }
+);
+
+
+/* =========================
+   CLOUD ANALYTICS
+========================= */
+
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbz15g-BlmSiJFbsgFheceEEqz44izf-itYNQTefpg6z7eP_J3ufDTlsKhm5id0DG6Bg/exec";
+
+
+function getParam(
+  name
+){
+
+  return new URLSearchParams(
+    window.location.search
+  ).get(name);
+
+}
+
+
+const Analytics = {
+
+  log(
+    event,
+    data = {}
+  ){
+
+    try{
+
+      fetch(
+        API_URL,
+        {
+          method:"POST",
+
+          headers:{
+            "Content-Type":
+              "application/json"
+          },
+
+          body:
+            JSON.stringify({
+
+              event,
+
+              pub:
+                data.pub
+                ||
+                getParam("pub")
+                ||
+                "home",
+
+              source:
+                getParam("src")
+                ||
+                "direct",
+
+              device:
+                navigator.userAgent,
+
+              screen:
+                window.innerWidth
+                +
+                "x"
+                +
+                window.innerHeight,
+
+              data
+
+            })
+
+        }
+      ).catch(
+        function(){}
+      );
+
+
+    }catch(err){
+
+      console.log(
+        "Analytics error:",
+        err
+      );
+
+    }
+
+  }
+
+};
+
+
+/* =========================
+   APP INIT
+========================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  function(){
+
+    document.body.classList.add(
+      "loaded"
+    );
+
+
+    /*
+     * Give the branded splash
+     * screen a short polished moment.
+     */
+
+    setTimeout(
+      function(){
+
+        document
+          .getElementById(
+            "app-splash"
+          )
+          ?.classList.add(
+            "hidden"
+          );
+
+      },
+      1000
+    );
+
+
+    setTimeout(
+      function(){
+
+        Analytics.log(
+          "app_open"
+        );
+
+      },
+      100
+    );
+
+
+    setupTracking();
+
+    setupInstallPrompt();
+
+    setupPrefetch();
+
+  }
+);
+
+
+/* =========================
+   TRACKING
+========================= */
+
+function setupTracking(){
+
+  document
+    .querySelectorAll(
+      'a[href*="booking"]
