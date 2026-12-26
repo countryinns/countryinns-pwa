@@ -1298,7 +1298,8 @@ footer{
       <div class="event-card">
 
         <img
-          src="Country Inns New Year.png"
+          src="Country Inns New Year.png
+"
           alt="New Year at Country Inns"
           loading="lazy"
         >
@@ -1327,14 +1328,13 @@ footer{
       </div>
 
 
-
       <!-- THE FIGHTING COCKS - POTTERY CLASS -->
 
       <div class="event-card">
 
         <img
           src="FC Donkey Pottery Night Feb 2027.webp"
-          alt="February Fun Pottery Clay Event at The Fighting Cocks - Make a Donkey"
+          alt="February Fun Pottery Clay Event at The Fighting Cocks – Make a Donkey"
           loading="lazy"
         >
 
@@ -2769,4 +2769,487 @@ function setupTracking(){
 
   document
     .querySelectorAll(
-      'a[href*="booking"]
+      'a[href*="booking"]'
+    )
+    .forEach(
+      function(btn){
+
+        btn.addEventListener(
+          "click",
+          function(){
+
+            Analytics.log(
+              "booking_click",
+              {
+                pub:
+                  getParam("pub")
+                  ||
+                  "global"
+              }
+            );
+
+          }
+        );
+
+      }
+    );
+
+
+  document
+    .querySelectorAll(
+      ".pub-tile"
+    )
+    .forEach(
+      function(pub){
+
+        pub.addEventListener(
+          "click",
+          function(){
+
+            Analytics.log(
+              "pub_visit",
+              {
+                pub:
+                  pub
+                    .querySelector(
+                      "strong"
+                    )
+                    ?.innerText
+                    ?.trim()
+              }
+            );
+
+          }
+        );
+
+      }
+    );
+
+}
+
+
+/* =========================
+   INSTALL PROMPT
+========================= */
+
+let deferredPrompt;
+
+
+function setupInstallPrompt(){
+
+  /*
+   * Don't show again if dismissed.
+   */
+
+  if(
+    localStorage.getItem(
+      "installDismissed"
+    )
+  ){
+
+    return;
+
+  }
+
+
+  /*
+   * Don't show if already installed.
+   */
+
+  if(
+    window.matchMedia(
+      "(display-mode: standalone)"
+    ).matches
+  ){
+
+    return;
+
+  }
+
+
+  /*
+   * Count page visits.
+   */
+
+  const pageVisits =
+    Number(
+      localStorage.getItem(
+        "countryInnsPageVisits"
+      )
+      ||
+      "0"
+    )
+    +
+    1;
+
+
+  localStorage.setItem(
+    "countryInnsPageVisits",
+    String(pageVisits)
+  );
+
+
+  let hasInteracted =
+    false;
+
+
+  let installShown =
+    false;
+
+
+  let interactionTimer =
+    null;
+
+
+  const showInstallPrompt =
+    function(){
+
+      if(
+        installShown
+        ||
+        !deferredPrompt
+      ){
+
+        return;
+
+      }
+
+
+      if(
+        localStorage.getItem(
+          "installDismissed"
+        )
+      ){
+
+        return;
+
+      }
+
+
+      installShown =
+        true;
+
+
+      if(
+        interactionTimer
+      ){
+
+        clearTimeout(
+          interactionTimer
+        );
+
+        interactionTimer =
+          null;
+
+      }
+
+
+      if(
+        document.getElementById(
+          "installCard"
+        )
+      ){
+
+        return;
+
+      }
+
+
+      const card =
+        document.createElement(
+          "div"
+        );
+
+
+      card.id =
+        "installCard";
+
+
+      card.innerHTML = `
+
+        <div class="install-card">
+
+          <button
+            class="install-close"
+            id="closeInstall"
+            aria-label="Close install prompt"
+          >
+            ✕
+          </button>
+
+          <img
+            src="/countryinns-pwa/icons/icon-192x192.png"
+            alt="Country Inns"
+            class="install-icon"
+          >
+
+          <div class="install-content">
+
+            <h3>
+              Install Country Inns
+            </h3>
+
+            <p>
+              Faster bookings, quick pub access,
+              events &amp; offers directly from your home screen.
+            </p>
+
+            <button
+              class="install-btn"
+              id="installBtn"
+            >
+              📲 Install App
+            </button>
+
+          </div>
+
+        </div>
+
+      `;
+
+
+      document.body.appendChild(
+        card
+      );
+
+
+      document
+        .getElementById(
+          "installBtn"
+        )
+        .onclick =
+        async function(){
+
+          Analytics.log(
+            "install_click"
+          );
+
+
+          deferredPrompt.prompt();
+
+
+          const choice =
+            await deferredPrompt.userChoice;
+
+
+          if(
+            choice.outcome ===
+            "accepted"
+          ){
+
+            card.remove();
+
+          }
+
+
+          deferredPrompt =
+            null;
+
+        };
+
+
+      document
+        .getElementById(
+          "closeInstall"
+        )
+        .onclick =
+        function(){
+
+          card.remove();
+
+
+          localStorage.setItem(
+            "installDismissed",
+            "true"
+          );
+
+        };
+
+    };
+
+
+  /*
+   * Capture browser install event.
+   */
+
+  window.addEventListener(
+    "beforeinstallprompt",
+    function(e){
+
+      e.preventDefault();
+
+      deferredPrompt =
+        e;
+
+
+      /*
+       * On second visit,
+       * allow the prompt after a short delay.
+       */
+
+      if(
+        pageVisits >= 2
+      ){
+
+        setTimeout(
+          function(){
+
+            showInstallPrompt();
+
+          },
+          1500
+        );
+
+      }
+
+    }
+  );
+
+
+  /*
+   * User interaction tracking.
+   */
+
+  const registerInteraction =
+    function(){
+
+      if(
+        hasInteracted
+      ){
+
+        return;
+
+      }
+
+
+      hasInteracted =
+        true;
+
+
+      /*
+       * Show approximately
+       * 20 seconds after interaction.
+       */
+
+      interactionTimer =
+        setTimeout(
+          function(){
+
+            showInstallPrompt();
+
+          },
+          20000
+        );
+
+
+      [
+        "pointerdown",
+        "touchstart",
+        "keydown",
+        "scroll"
+      ]
+      .forEach(
+        function(eventName){
+
+          window.removeEventListener(
+            eventName,
+            registerInteraction,
+            {
+              passive:true
+            }
+          );
+
+        }
+      );
+
+    };
+
+
+  [
+    "pointerdown",
+    "touchstart",
+    "keydown",
+    "scroll"
+  ]
+  .forEach(
+    function(eventName){
+
+      window.addEventListener(
+        eventName,
+        registerInteraction,
+        {
+          passive:true
+        }
+      );
+
+    }
+  );
+
+}
+
+
+/* =========================
+   PREFETCH
+========================= */
+
+function setupPrefetch(){
+
+  document
+    .querySelectorAll(
+      ".pub-tile"
+    )
+    .forEach(
+      function(el){
+
+        el.addEventListener(
+          "pointerenter",
+          function(){
+
+            fetch(
+              el.href
+            );
+
+          }
+        );
+
+
+        el.addEventListener(
+          "touchstart",
+          function(){
+
+            fetch(
+              el.href
+            );
+
+          },
+          {
+            passive:true
+          }
+        );
+
+      }
+    );
+
+}
+
+
+/* =========================
+   SERVICE WORKER
+========================= */
+
+if(
+  "serviceWorker"
+  in navigator
+){
+
+  navigator.serviceWorker.register(
+    "/countryinns-pwa/service-worker.js"
+  );
+
+}
+
+</script>
+
+
+</body>
+</html>
