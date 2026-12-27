@@ -1,9 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta name="description" content="Country Inns – Discover pubs, menus, events, bookings and stays across the New Forest.">
@@ -16,21 +16,18 @@
 
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
-
 <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
 
 <title>Country Inns | New Forest Pubs</title>
 
- <!-- Google Analytics 4 - Country Inns App -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V9LK207TCB"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'G-V9LK207TCB');
-  </script>  
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V9LK207TCB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-V9LK207TCB');
+</script>
 
 <style>
 
@@ -74,15 +71,11 @@ a{
   color:inherit
 }
 
-button,
-a{
+button,a{
   touch-action:manipulation
 }
 
-
-/* =========================
-   SPLASH SCREEN
-========================= */
+/* SPLASH SCREEN */
 
 #app-splash{
   position:fixed;
@@ -153,31 +146,16 @@ a{
 }
 
 @keyframes splashFadeIn{
-  from{
-    opacity:0;
-    transform:scale(.97)
-  }
-
-  to{
-    opacity:1;
-    transform:scale(1)
-  }
+  from{opacity:0;transform:scale(.97)}
+  to{opacity:1;transform:scale(1)}
 }
 
 @keyframes splashLoad{
-  0%{
-    transform:translateX(-100%)
-  }
-
-  100%{
-    transform:translateX(230%)
-  }
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(230%)}
 }
 
-
-/* =========================
-   HERO
-========================= */
+/* HERO */
 
 header{
   position:relative;
@@ -185,16 +163,10 @@ header{
   display:flex;
   align-items:flex-end;
   justify-content:center;
-
   background:
-    linear-gradient(
-      180deg,
-      rgba(0,0,0,.08),
-      rgba(0,0,0,.72)
-    ),
+    linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.72)),
     url('andy-newton-Od9W1_kbX8s-unsplash.jpg')
     center/cover no-repeat;
-
   color:#fff;
   text-align:center;
   padding:80px 20px 48px
@@ -237,31 +209,7 @@ header h3{
   text-transform:uppercase
 }
 
-
-/* =========================
-   GLOBAL NOTICE
-========================= */
-
-.global-notice{
-  background:linear-gradient(135deg,#7f1936,#a72d4d);
-  color:#fff;
-  text-align:center;
-  padding:15px 20px;
-  font-size:1rem;
-  font-weight:700
-}
-
-.global-notice span{
-  display:inline-block;
-  margin:3px 7px 0;
-  font-weight:400;
-  font-size:.9rem
-}
-
-
-/* =========================
-   GENERAL SECTIONS
-========================= */
+/* GENERAL SECTIONS */
 
 section{
   padding:42px 20px
@@ -289,237 +237,7 @@ section{
   line-height:1.55
 }
 
-
-/* =========================
-   ACTIONS
-========================= */
-
-.actions-section{
-  padding-top:30px;
-  background:var(--cream)
-}
-
-.actions-grid{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:14px;
-  max-width:1200px;
-  margin:auto
-}
-
-.action-card{
-  min-height:128px;
-  padding:20px 12px;
-  background:#fff;
-  border:1px solid rgba(45,80,22,.10);
-  border-radius:16px;
-  box-shadow:0 5px 16px rgba(25,40,20,.08);
-  text-decoration:none;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  transition:transform .2s,box-shadow .2s
-}
-
-.action-card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 10px 24px rgba(25,40,20,.13)
-}
-
-.action-icon{
-  font-size:2rem;
-  line-height:1;
-  margin-bottom:11px
-}
-
-.action-card strong{
-  font-size:.98rem
-}
-
-.action-card small{
-  display:block;
-  margin-top:5px;
-  color:var(--muted);
-  font-size:.78rem;
-  line-height:1.3
-}
-
-
-/* =========================
-   WHAT'S ON
-========================= */
-
-.feature-section{
-  background:#f4f5f2
-}
-
-.events-scroll{
-  display:flex;
-  gap:20px;
-  overflow-x:auto;
-  scroll-snap-type:x proximity;
-  padding:4px 4px 20px
-}
-
-.events-scroll::-webkit-scrollbar{
-  display:none
-}
-
-.event-card{
-  flex:0 0 270px;
-  background:#fff;
-  border-radius:var(--radius);
-  overflow:hidden;
-  box-shadow:var(--shadow);
-  scroll-snap-align:start;
-  display:flex;
-  flex-direction:column;
-  transition:transform .2s,box-shadow .2s
-}
-
-.event-card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 12px 28px rgba(25,40,20,.14)
-}
-
-.event-card img{
-  width:100%;
-  height:165px;
-  object-fit:cover
-}
-
-.event-card-body{
-  padding:18px;
-  display:flex;
-  flex-direction:column;
-  flex:1
-}
-
-.event-card h3{
-  margin:0 0 8px;
-  font-size:1.18rem
-}
-
-.event-card p{
-  margin:0 0 15px;
-  color:#4e584f;
-  line-height:1.5;
-  font-size:.94rem
-}
-
-.event-card .btn{
-  margin-top:auto;
-  display:inline-block;
-  background:var(--green);
-  color:#fff;
-  padding:11px 14px;
-  border-radius:9px;
-  text-decoration:none;
-  font-weight:700;
-  text-align:center
-}
-
-.event-card .btn:hover{
-  background:var(--green2)
-}
-
-
-/* =========================
-   PUBS
-========================= */
-
-.pubs-section{
-  background:#fff
-}
-
-.pubs-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px
-}
-
-.pub-tile{
-  background:#fff;
-  border-radius:16px;
-  overflow:hidden;
-  box-shadow:var(--shadow);
-  text-decoration:none;
-  display:flex;
-  flex-direction:column;
-  border:1px solid rgba(0,0,0,.05);
-  transition:transform .2s,box-shadow .2s
-}
-
-.pub-tile:hover{
-  transform:translateY(-5px);
-  box-shadow:0 12px 28px rgba(25,40,20,.14)
-}
-
-.pub-tile img{
-  width:100%;
-  height:185px;
-  object-fit:cover
-}
-
-.pub-tile .pub-copy{
-  padding:15px 16px 17px
-}
-
-.pub-tile strong{
-  font-size:1.05rem
-}
-
-.pub-tile small{
-  display:block;
-  color:var(--muted);
-  margin-top:5px
-}
-
-
-/* =========================
-   UTILITY CARDS
-========================= */
-
-.utility-row{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-  margin-top:18px
-}
-
-.utility-card{
-  min-height:120px;
-  border-radius:16px;
-  padding:24px;
-  background:linear-gradient(135deg,#eef3ea,#fff);
-  display:flex;
-  align-items:center;
-  gap:18px;
-  text-decoration:none;
-  border:1px solid rgba(45,80,22,.10);
-  box-shadow:var(--shadow)
-}
-
-.utility-card .icon{
-  font-size:2.2rem
-}
-
-.utility-card strong{
-  font-size:1.1rem
-}
-
-.utility-card p{
-  margin:5px 0 0;
-  color:var(--muted);
-  font-size:.9rem
-}
-
-
-/* =========================
-   ACCOMMODATION
-========================= */
+/* ACCOMMODATION */
 
 .rooms-section{
   background:#eef3ee
@@ -573,10 +291,11 @@ section{
   font-weight:700
 }
 
+.rooms-btn:hover{
+  background:var(--green2)
+}
 
-/* =========================
-   ACCOMMODATION OFFERS
-========================= */
+/* DIRECT BOOKING OFFER */
 
 .direct-offer{
   margin:0 0 18px;
@@ -612,9 +331,11 @@ section{
   font-weight:700
 }
 
+/* SEASONAL OFFERS */
+
 .seasonal-offers{
   margin:38px auto 0;
-  max-width:1100px;
+  max-width:1200px;
   padding:30px;
   background:#fff;
   border:1px solid rgba(176,138,69,.35);
@@ -624,7 +345,7 @@ section{
 
 .seasonal-offers-heading{
   text-align:center;
-  margin-bottom:20px
+  margin-bottom:25px
 }
 
 .seasonal-offers-heading h3{
@@ -640,25 +361,33 @@ section{
 
 .seasonal-offers-grid{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:22px
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  align-items:start
 }
 
 .seasonal-offer-card{
-  padding:22px;
+  padding:18px;
   background:#f8f6ef;
   border:1px solid rgba(176,138,69,.3);
   border-radius:12px;
-  text-align:center
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  height:100%
 }
+
+/* SHOW COMPLETE POSTERS WITHOUT CROPPING */
 
 .seasonal-offer-card img{
   display:block;
   width:100%;
-  height:240px;
-  object-fit:cover;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
   border-radius:9px;
-  margin:0 0 16px
+  margin:0 0 16px;
+  background:#f8f6ef
 }
 
 .seasonal-offer-card h4{
@@ -669,7 +398,7 @@ section{
 .seasonal-offer-card strong{
   display:block;
   color:var(--green);
-  font-size:1.35rem;
+  font-size:1.2rem;
   margin-bottom:8px
 }
 
@@ -681,158 +410,19 @@ section{
 }
 
 .seasonal-offer-card .rooms-btn{
-  display:inline-block
+  display:inline-block;
+  margin-top:auto
 }
 
 .seasonal-terms{
-  margin:17px 0 0;
+  margin:20px 0 0;
   text-align:center;
   color:var(--muted);
   font-size:.82rem;
   line-height:1.45
 }
 
-
-/* =========================
-   JOURNAL
-========================= */
-
-.journal-section{
-  background:#fff
-}
-
-.journal-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-  max-width:1050px;
-  margin:auto
-}
-
-.blog-card{
-  background:#f7f8f5;
-  border-radius:18px;
-  overflow:hidden;
-  text-align:left;
-  border:1px solid rgba(0,0,0,.06);
-  box-shadow:var(--shadow);
-  text-decoration:none;
-  color:var(--ink);
-  display:flex;
-  flex-direction:column;
-  min-height:100%;
-  transition:transform .22s ease,box-shadow .22s ease
-}
-
-.blog-card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 14px 30px rgba(25,40,20,.15)
-}
-
-.blog-image{
-  width:100%;
-  height:210px;
-  object-fit:cover;
-  display:block;
-  background:linear-gradient(135deg,#dfe7d9,#f3f5ef)
-}
-
-.blog-image-placeholder{
-  width:100%;
-  height:210px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:25px;
-  background:linear-gradient(135deg,#dfe7d9,#f3f5ef);
-  color:var(--green);
-  font-weight:700;
-  font-size:1.05rem
-}
-
-.blog-content{
-  padding:20px;
-  display:flex;
-  flex-direction:column;
-  flex:1
-}
-
-.blog-date{
-  font-size:.76rem;
-  color:var(--gold);
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.04em;
-  margin-bottom:8px
-}
-
-.blog-card h3{
-  margin:0 0 9px;
-  font-size:1.2rem;
-  line-height:1.3
-}
-
-.blog-card p{
-  color:#555;
-  line-height:1.5;
-  margin:0 0 16px;
-  font-size:.94rem
-}
-
-.blog-read{
-  margin-top:auto;
-  color:var(--green);
-  font-weight:700;
-  font-size:.92rem
-}
-
-.journal-wrap{
-  text-align:center
-}
-
-.journal-link{
-  display:inline-block;
-  margin-top:26px;
-  background:var(--green);
-  color:#fff;
-  padding:11px 20px;
-  border-radius:9px;
-  text-decoration:none;
-  font-weight:700
-}
-
-
-/* =========================
-   ABOUT
-========================= */
-
-.about-banner{
-  background:linear-gradient(135deg,#2e472e,#1e2b1e);
-  color:#f4f4f4;
-  padding:46px 25px;
-  border-radius:18px;
-  margin:0 auto;
-  max-width:1200px;
-  text-align:center
-}
-
-.about-banner p{
-  max-width:720px;
-  margin:0 auto 20px;
-  line-height:1.6
-}
-
-.about-banner .journal-link{
-  background:#fff;
-  color:var(--green);
-  margin-top:0
-}
-
-
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 footer{
   background:#222;
@@ -857,10 +447,7 @@ footer{
   opacity:.9
 }
 
-
-/* =========================
-   BOTTOM NAV
-========================= */
+/* BOTTOM NAVIGATION */
 
 .bottom-nav{
   position:fixed;
@@ -893,117 +480,15 @@ footer{
   font-size:1.3rem
 }
 
-
-/* =========================
-   BOOKING FAB
-========================= */
-
-.fab{
-  position:fixed;
-  bottom:calc(76px + env(safe-area-inset-bottom));
-  right:18px;
-  background:var(--green);
-  color:#fff;
-  width:64px;
-  height:64px;
-  border-radius:50%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:1px;
-  font-size:1.35rem;
-  box-shadow:0 8px 20px rgba(0,0,0,.22);
-  text-decoration:none;
-  z-index:1100
-}
-
-.fab-label{
-  font-size:.62rem;
-  font-weight:700
-}
-
-
-/* =========================
-   INSTALL CARD
-========================= */
-
-.install-card{
-  position:fixed;
-  bottom:92px;
-  left:50%;
-  transform:translateX(-50%);
-  width:calc(100% - 30px);
-  max-width:380px;
-  background:#fff;
-  border-radius:18px;
-  padding:16px;
-  box-shadow:0 14px 34px rgba(0,0,0,.22);
-  border:1px solid rgba(0,0,0,.05);
-  display:flex;
-  gap:14px;
-  align-items:center;
-  z-index:9999
-}
-
-.install-icon{
-  width:64px;
-  height:64px;
-  border-radius:14px;
-  flex-shrink:0
-}
-
-.install-content h3{
-  margin:0 0 6px;
-  font-size:1rem
-}
-
-.install-content p{
-  margin:0 0 12px;
-  font-size:.88rem;
-  line-height:1.4;
-  color:#555
-}
-
-.install-btn{
-  background:var(--green);
-  color:#fff;
-  border:none;
-  padding:10px 16px;
-  border-radius:10px;
-  font-weight:bold;
-  cursor:pointer;
-  width:100%
-}
-
-.install-close{
-  position:absolute;
-  top:10px;
-  right:10px;
-  background:none;
-  border:none;
-  font-size:1rem;
-  cursor:pointer;
-  color:#888
-}
-
-
-/* =========================
-   RESPONSIVE
-========================= */
+/* RESPONSIVE */
 
 @media(max-width:1000px){
 
-  .actions-grid{
-    grid-template-columns:repeat(3,1fr)
-  }
-
-  .pubs-grid{
-    grid-template-columns:repeat(3,1fr)
+  .seasonal-offers-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))
   }
 
 }
-
 
 @media(max-width:700px){
 
@@ -1012,25 +497,7 @@ footer{
     padding-bottom:38px
   }
 
-  .actions-grid{
-    grid-template-columns:repeat(2,1fr);
-    gap:12px
-  }
-
-  .action-card{
-    min-height:112px
-  }
-
-  .pubs-grid{
-    grid-template-columns:repeat(2,1fr)
-  }
-
-  .pub-tile img{
-    height:150px
-  }
-
-  .rooms-grid,
-  .journal-grid{
+  .rooms-grid{
     grid-template-columns:1fr
   }
 
@@ -1038,37 +505,19 @@ footer{
     grid-template-columns:1fr
   }
 
-  .seasonal-offer-card img{
-    height:220px
-  }
-
   .seasonal-offers{
     padding:20px 15px
   }
 
-  .utility-row{
-    grid-template-columns:1fr
+  .seasonal-offer-card{
+    padding:15px
   }
 
   section{
     padding:34px 16px
   }
 
-  .global-notice span{
-    display:block
-  }
-
-  .fab{
-    right:14px
-  }
-
-  .blog-image,
-  .blog-image-placeholder{
-    height:200px
-  }
-
 }
-
 
 @media(prefers-reduced-motion:reduce){
 
@@ -1085,7 +534,10 @@ footer{
 </style>
 
 </head>
+
 <body>
+
+<!-- HERO -->
 
 <header>
   <div class="hero-inner">
@@ -1096,19 +548,21 @@ footer{
   </div>
 </header>
 
+<!-- BACK TO HOME -->
+
 <section class="feature-section" style="padding-bottom:0;">
   <div class="section-inner" style="text-align:center;">
-    <p style="margin:0;"><a href="home.html" style="color:var(--green);font-weight:700;text-decoration:none;">← Back to Home</a></p>
+    <p style="margin:0;">
+      <a href="home.html" style="color:var(--green);font-weight:700;text-decoration:none;">
+        ← Back to Home
+      </a>
+    </p>
   </div>
 </section>
 
-<!-- =========================
-     STAY WITH US
-========================= -->
+<!-- STAY WITH US -->
 
-<section
-  class="rooms-section"
->
+<section class="rooms-section">
 
   <div class="section-inner">
 
@@ -1132,9 +586,9 @@ footer{
 
     </div>
 
+    <!-- ACCOMMODATION CARDS -->
 
     <div class="rooms-grid">
-
 
       <!-- NEW FOREST INN -->
 
@@ -1148,19 +602,19 @@ footer{
 
         <div class="room-card-content">
 
-          <h3>
-            The New Forest Inn
-          </h3>
+          <h3>The New Forest Inn</h3>
 
           <p>
             Stay in the heart of the New Forest,
             with great food, drinks and comfortable accommodation.
           </p>
 
-          <p class="room-direct-note">Book direct and enjoy 10% off your stay.</p>
+          <p class="room-direct-note">
+            Book direct and enjoy 10% off your stay.
+          </p>
 
           <a
-            href="https://web-bookings.hotels.uk.com/#/booking/46267/items/availability?k=Pz3vpXoBrwIroy0WsnQ3AMu2JNDYyNjc%3D&r=1788463933007?pub=NewForestInn#rooms"
+            href="https://web-bookings.hotels.uk.com/#/booking/46267/items/availability?k=Pz3vpXoBrwIroy0WsnQ3AMu2JNDYyNjY3%3D&r=1788463933007?pub=NewForestInn#rooms"
             class="rooms-btn"
           >
             🛏️ Book a Room
@@ -1169,7 +623,6 @@ footer{
         </div>
 
       </div>
-
 
       <!-- TRUSTY SERVANT -->
 
@@ -1183,16 +636,16 @@ footer{
 
         <div class="room-card-content">
 
-          <h3>
-            The Trusty Servant Inn
-          </h3>
+          <h3>The Trusty Servant Inn</h3>
 
           <p>
             Enjoy a relaxing New Forest stay
             at this traditional country inn.
           </p>
 
-          <p class="room-direct-note">Book direct and enjoy 10% off your stay.</p>
+          <p class="room-direct-note">
+            Book direct and enjoy 10% off your stay.
+          </p>
 
           <a
             href="https://web-bookings.hotels.uk.com/#/booking/46270/items/availability?k=8NvS5v6pFtbqgO4xncljzOBc2NDYyNzA%3D&r=1788464084358&a=2&c=?pub=TrustyServant#rooms"
@@ -1204,7 +657,6 @@ footer{
         </div>
 
       </div>
-
 
       <!-- FIGHTING COCKS -->
 
@@ -1218,16 +670,16 @@ footer{
 
         <div class="room-card-content">
 
-          <h3>
-            The Fighting Cocks
-          </h3>
+          <h3>The Fighting Cocks</h3>
 
           <p>
             Stay in the beautiful New Forest
             and enjoy a welcoming country pub.
           </p>
 
-          <p class="room-direct-note">Book direct and enjoy 10% off your stay.</p>
+          <p class="room-direct-note">
+            Book direct and enjoy 10% off your stay.
+          </p>
 
           <a
             href="https://web-bookings.hotels.uk.com/#/booking/51730/items/availability?k=XbkHpDevv1inahpI6xTpMVzFxNTE3MzA%3D&r=1788464130858&a=2&u=1?pub=FightingCocks#rooms"
@@ -1240,180 +692,196 @@ footer{
 
       </div>
 
-    </div><!-- end rooms-grid -->
+    </div>
 
-      <div class="seasonal-offers">
-        <div class="seasonal-offers-heading">
-          <h3>Fancy Staying a Little Longer?</h3>
-          <p>
-            Looking for a longer break? The New Forest Inn and
-            The Trusty Servant are offering this separate seasonal deal.
-          </p>
-        </div>
+    <!-- THREE PUB SEASONAL OFFER -->
 
-        <div class="seasonal-offers-grid">
+    <div class="seasonal-offers">
 
-          <div class="seasonal-offer-card">
-           <img
-          src="The New Forest Inn Three-Night Escape.png"
-          alt="The New Forest Inn"
-          loading="lazy"
-        >
-            <h4>The New Forest Inn</h4>
-            <strong>3 Nights for the Price of 2</strong>
-            <p>
-              Stay for three nights and pay for just two.
-              Enjoy an extra night in the New Forest, on us!
-            </p>
-            <a
-              href="https://web-bookings.hotels.uk.com/#/booking/46267/items/availability?k=Pz3vpXoBrwIroy0WsnQ3AMu2JNDYyNjc%3D&r=1788463933007?pub=NewForestInn#rooms"
-              class="rooms-btn"
-            >
-              🛏️ Book a Room
-            </a>
-          </div>
+      <div class="seasonal-offers-heading">
 
-          <div class="seasonal-offer-card">
-            <img
-          src="The Trusty Servant Inn Three-Night Escape.png"
-          alt="The Trusty Servant Inn"
-          loading="lazy"
-        >
-            <h4>The Trusty Servant Inn</h4>
-            <strong>3 Nights for the Price of 2</strong>
-            <p>
-              Stay for three nights and pay for just two.
-              Enjoy an extra night in the New Forest, on us!
-            </p>
-            <a
-              href="https://web-bookings.hotels.uk.com/#/booking/46270/items/availability?k=8NvS5v6pFtbqgO4xncljzOBc2NDYyNzA%3D&r=1788464084358&a=2&c=?pub=TrustyServant#rooms"
-              class="rooms-btn"
-            >
-              🛏️ Book a Room
-            </a>
-          </div>
+        <h3>Fancy Staying a Little Longer?</h3>
 
-        </div>
-
-        <p class="seasonal-terms">
-          Available from 4 October until 28 March.
-          Excludes all school holiday and bank holiday dates.
+        <p>
+          Enjoy an extra night in the New Forest with our special
+          seasonal offer at all three of our country pubs.
+          Stay for three nights and only pay for two!
         </p>
+
       </div>
+
+      <div class="seasonal-offers-grid">
+
+        <!-- NEW FOREST INN OFFER -->
+
+        <div class="seasonal-offer-card">
+
+          <img
+            src="The New Forest Inn Three-Night Escape.png"
+            alt="The New Forest Inn – Three Nights for the Price of Two"
+            loading="lazy"
+          >
+
+          <h4>The New Forest Inn</h4>
+
+          <strong>3 Nights for the Price of 2</strong>
+
+          <p>
+            Stay for three nights and pay for just two.
+            Enjoy an extra night in the New Forest, on us!
+          </p>
+
+          <a
+            href="https://web-bookings.hotels.uk.com/#/booking/46267/items/availability?k=Pz3vpXoBrwIroy0WsnQ3AMu2JNDYyNjY3%3D&r=1788463933007?pub=NewForestInn#rooms"
+            class="rooms-btn"
+          >
+            🛏️ Book a Room
+          </a>
+
+        </div>
+
+        <!-- TRUSTY SERVANT OFFER -->
+
+        <div class="seasonal-offer-card">
+
+          <img
+            src="The Trusty Servant Inn Three-Night Escape.png"
+            alt="The Trusty Servant – Three Nights for the Price of Two"
+            loading="lazy"
+          >
+
+          <h4>The Trusty Servant Inn</h4>
+
+          <strong>3 Nights for the Price of 2</strong>
+
+          <p>
+            Stay for three nights and pay for just two.
+            Enjoy an extra night in the New Forest, on us!
+          </p>
+
+          <a
+            href="https://web-bookings.hotels.uk.com/#/booking/46270/items/availability?k=8NvS5v6pFtbqgO4xncljzOBc2NDYyNzA%3D&r=1788464084358&a=2&c=?pub=TrustyServant#rooms"
+            class="rooms-btn"
+          >
+            🛏️ Book a Room
+          </a>
+
+        </div>
+
+        <!-- FIGHTING COCKS OFFER -->
+
+        <div class="seasonal-offer-card">
+
+          <img
+            src="fighting_cocks_poster_original_logo_final.png"
+            alt="The Fighting Cocks – Three Nights for the Price of Two"
+            loading="lazy"
+          >
+
+          <h4>The Fighting Cocks</h4>
+
+          <strong>3 Nights for the Price of 2</strong>
+
+          <p>
+            Stay for three nights and pay for just two.
+            Enjoy an extra night in the New Forest, on us!
+          </p>
+
+          <a
+            href="https://web-bookings.hotels.uk.com/#/booking/51730/items/availability?k=XbkHpDevv1inahpI6xTpMVzFxNTE3MzA%3D&r=1788464130858&a=2&u=1?pub=FightingCocks#rooms"
+            class="rooms-btn"
+          >
+            🛏️ Book a Room
+          </a>
+
+        </div>
+
+      </div>
+
+      <p class="seasonal-terms">
+        Available from 4 October until 28 March.
+        Excludes all school holiday and bank holiday dates.
+      </p>
+
+    </div>
 
   </div>
 
 </section>
-<!-- =========================
-     FOOTER
-========================= -->
+
+<!-- FOOTER -->
 
 <footer>
 
   <div class="footer-links">
 
-    <a href="about.html">
-      About
-    </a>
+    <a href="about.html">About</a>
 
-    <a href="find-us.html">
-      Find a Pub
-    </a>
+    <a href="find-us.html">Find a Pub</a>
 
-    <a href="booking.html">
-      Book
-    </a>
+    <a href="booking.html">Book</a>
 
-    <a href="feedback.html">
-      Feedback
-    </a>
+    <a href="feedback.html">Feedback</a>
 
-    <a href="https://countryinnsnewforest.blogspot.com/">
-      Journal
-    </a>
+    <a href="https://countryinnsnewforest.blogspot.com/">Journal</a>
 
   </div>
 
   <p>
     ©
-    <span id="current-year">
-      2026
-    </span>
+    <span id="current-year">2026</span>
     Country Inns.
     Proudly serving the New Forest.
   </p>
 
 </footer>
-<!-- =========================
-     BOTTOM NAVIGATION
-========================= -->
 
-<nav
-  class="bottom-nav"
-  aria-label="App navigation"
->
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav" aria-label="App navigation">
 
   <a href="home.html">
-
-    <span>
-      🏠
-    </span>
-
-    <span>
-      Home
-    </span>
-
+    <span>🏠</span>
+    <span>Home</span>
   </a>
-
 
   <a href="discover-pubs.html">
-
-    <span>
-      🍴
-    </span>
-
-    <span>
-      Pubs
-    </span>
-
+    <span>🍴</span>
+    <span>Pubs</span>
   </a>
-
 
   <a href="whats-on.html">
-
-    <span>
-      🎉
-    </span>
-
-    <span>
-      What's On
-    </span>
-
+    <span>🎉</span>
+    <span>What's On</span>
   </a>
 
-
   <a href="booking.html">
-
-    <span>
-      📅
-    </span>
-
-    <span>
-      Book
-    </span>
-
+    <span>📅</span>
+    <span>Book</span>
   </a>
 
 </nav>
+
+<!-- JAVASCRIPT -->
+
 <script>
+
 document.addEventListener("DOMContentLoaded", function(){
+
   var year = document.getElementById("current-year");
-  if(year){ year.textContent = new Date().getFullYear(); }
+
+  if(year){
+    year.textContent = new Date().getFullYear();
+  }
+
 });
 
 if("serviceWorker" in navigator){
+
   navigator.serviceWorker.register("/countryinns-pwa/service-worker.js");
+
 }
+
 </script>
 
 </body>
