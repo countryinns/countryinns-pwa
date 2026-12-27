@@ -371,6 +371,18 @@ button,a{touch-action:manipulation}
   line-height:1.55
 }
 
+.upcoming-month{margin-top:22px}
+.upcoming-month:first-child{margin-top:12px}
+.upcoming-month-heading{
+  color:var(--green);
+  font-size:1.15rem;
+  margin:0 0 4px;
+  padding-bottom:8px;
+  border-bottom:1px solid #dce4d6
+}
+.upcoming-month .event-list{padding-top:12px}
+
+
 footer{
   text-align:center;
   padding:24px 18px 18px;
@@ -560,14 +572,14 @@ footer a{color:#fff}
     </div>
   </section>
 
-  <!-- NEXT MONTH PREVIEW -->
-  <section class="next-month" id="next-month-section">
-    <h2 id="next-heading">Looking Ahead to December 2026</h2>
-    <p id="next-description">Here's a little preview of what's coming up next month.</p>
-    <div class="event-list" id="next-events"></div>
-    <div class="empty-note" id="next-empty" hidden>
-      <strong id="next-empty-title">No events announced just yet.</strong>
-      <span id="next-empty-message">Check back soon for more news and events.</span>
+  <!-- ALL FUTURE EVENTS -->
+  <section class="next-month" id="upcoming-section" aria-label="Upcoming events">
+    <h2 id="upcoming-heading">Coming Up</h2>
+    <p id="upcoming-description">Browse confirmed events coming up across all our pubs.</p>
+    <div id="upcoming-events"></div>
+    <div class="empty-note" id="upcoming-empty" hidden>
+      <strong id="upcoming-empty-title">No further events announced just yet.</strong>
+      <span id="upcoming-empty-message">Check back soon for more news and events.</span>
     </div>
   </section>
 
@@ -678,7 +690,7 @@ footer a{color:#fff}
 
     <!-- THE LAMB INN - SPRING LAMB POTTERY EVENING -->
     <article class="event-card" data-date="2027-03-02" data-pub="lamb-inn">
-      <img src="Events/The Lamb Inn March Pottery Class.jpeg"
+      <img src="Events/The Lamb Inn March Pottery Class.webp"
            alt="Spring Lamb Pottery Evening: make a spring lamb at The Lamb Inn on Tuesday 2 March 2027"
            loading="lazy">
       <div class="event-body">
@@ -755,179 +767,138 @@ footer a{color:#fff}
 
 <script>
 (function(){
+  "use strict";
+  var now=new Date();
+  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var monthStart=new Date(now.getFullYear(),now.getMonth(),1);
+  var monthOptions={month:"long",year:"numeric"};
+  var currentMonthName=monthStart.toLocaleDateString("en-GB",monthOptions);
 
-  var now = new Date();
+  document.getElementById("month-label").textContent=currentMonthName;
+  document.getElementById("current-heading").textContent=currentMonthName+" Events";
+  document.getElementById("current-year").textContent=now.getFullYear();
 
-  // Always show the actual current month.
-  var displayDate = new Date(now.getFullYear(), now.getMonth(), 1);
-  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var source=document.getElementById("event-source");
+  var currentEvents=document.getElementById("current-events");
+  var upcomingEvents=document.getElementById("upcoming-events");
+  var currentEmpty=document.getElementById("current-empty");
+  var upcomingEmpty=document.getElementById("upcoming-empty");
+  var upcomingSection=document.getElementById("upcoming-section");
+  var monthlyFilter=document.getElementById("monthly-pub-filter");
+  var weeklyFilter=document.getElementById("weekly-pub-filter");
+  var weeklyEvents=document.getElementById("weekly-events");
+  var weeklyEmpty=document.getElementById("weekly-empty");
 
-  var currentYear = displayDate.getFullYear();
-  var currentMonth = displayDate.getMonth();
-
-  var nextMonthDate = new Date(currentYear, currentMonth + 1, 1);
-  var nextYear = nextMonthDate.getFullYear();
-  var nextMonth = nextMonthDate.getMonth();
-
-  var monthLabel = document.getElementById("month-label");
-  var yearLabel = document.getElementById("current-year");
-  var currentHeading = document.getElementById("current-heading");
-  var nextHeading = document.getElementById("next-heading");
-
-  var currentEvents = document.getElementById("current-events");
-  var nextEvents = document.getElementById("next-events");
-
-  var currentEmpty = document.getElementById("current-empty");
-  var nextEmpty = document.getElementById("next-empty");
-  var nextSection = document.getElementById("next-month-section");
-
-  var monthOptions = {
-    month:"long",
-    year:"numeric"
-  };
-
-  var currentMonthName = displayDate.toLocaleDateString("en-GB", monthOptions);
-  var nextMonthName = nextMonthDate.toLocaleDateString("en-GB", monthOptions);
-
-  monthLabel.textContent = currentMonthName;
-  currentHeading.textContent = currentMonthName + " Events";
-  nextHeading.textContent = "Looking Ahead to " + nextMonthName;
-  yearLabel.textContent = currentYear;
-
-  var source = document.getElementById("event-source");
-
-  var events = Array.prototype.slice.call(
-    source.querySelectorAll(".event-card[data-date]")
-  );
-
+  var events=Array.prototype.slice.call(source.querySelectorAll(".event-card[data-date]"));
   function getEventDate(card){
-    var parts = card.getAttribute("data-date").split("-");
-
-    return new Date(
-      Number(parts[0]),
-      Number(parts[1]) - 1,
-      Number(parts[2])
-    );
+    var parts=card.getAttribute("data-date").split("-");
+    return new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
   }
+  function monthKey(date){
+    return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
+  }
+  events.sort(function(a,b){return getEventDate(a)-getEventDate(b);});
 
-  events.sort(function(a,b){
-    return getEventDate(a) - getEventDate(b);
-  });
-
-  var currentCount = 0;
-  var nextCount = 0;
-
+  var currentCount=0,upcomingCount=0,monthGroups={};
   events.forEach(function(card){
-
-    var eventDate = getEventDate(card);
-
-    // Do not display events that have already taken place.
-    if(eventDate < today){
-      return;
-    }
-
-    var eventYear = eventDate.getFullYear();
-    var eventMonth = eventDate.getMonth();
-
-    if(eventYear === currentYear && eventMonth === currentMonth){
+    var eventDate=getEventDate(card);
+    if(eventDate<today)return;
+    if(eventDate.getFullYear()===now.getFullYear() &&
+       eventDate.getMonth()===now.getMonth()){
       currentEvents.appendChild(card);
       currentCount++;
+      return;
     }
-
-    else if(eventYear === nextYear && eventMonth === nextMonth){
-      nextEvents.appendChild(card);
-      nextCount++;
+    var key=monthKey(eventDate);
+    if(!monthGroups[key]){
+      var group=document.createElement("section");
+      group.className="upcoming-month";
+      var heading=document.createElement("h3");
+      heading.className="upcoming-month-heading";
+      heading.textContent=eventDate.toLocaleDateString("en-GB",monthOptions);
+      var list=document.createElement("div");
+      list.className="event-list";
+      group.appendChild(heading);
+      group.appendChild(list);
+      upcomingEvents.appendChild(group);
+      monthGroups[key]=list;
     }
-
+    monthGroups[key].appendChild(card);
+    upcomingCount++;
   });
 
-  // Only show the next-month preview when events have been added for it.
-  nextSection.hidden = nextCount === 0;
+  upcomingSection.hidden=upcomingCount===0;
+  upcomingEmpty.hidden=upcomingCount>0;
 
-  var monthlyFilter = document.getElementById("monthly-pub-filter");
-  var weeklyFilter = document.getElementById("weekly-pub-filter");
-  var weeklyEvents = document.getElementById("weekly-events");
-  var weeklyEmpty = document.getElementById("weekly-empty");
-
-  // Automatically select the pub passed in the page URL.
-  // Example: whats-on.html?pub=bold-forester
-  var urlParams = new URLSearchParams(window.location.search);
-  var requestedPub = urlParams.get("pub");
-
+  // Support direct links such as whats-on.html?pub=lamb-inn
+  var requestedPub=new URLSearchParams(window.location.search).get("pub");
   if(requestedPub){
-    var validPub = Array.prototype.some.call(
-      monthlyFilter.options,
-      function(option){
-        return option.value === requestedPub;
-      }
-    );
-
+    var validPub=Array.prototype.some.call(monthlyFilter.options,function(option){
+      return option.value===requestedPub;
+    });
     if(validPub){
-      monthlyFilter.value = requestedPub;
-      weeklyFilter.value = requestedPub;
+      monthlyFilter.value=requestedPub;
+      weeklyFilter.value=requestedPub;
     }
   }
 
-  function filterEventCards(container, selectedPub){
-    var cards = container.querySelectorAll(".event-card");
-    var visibleCount = 0;
-
-    Array.prototype.forEach.call(cards, function(card){
-      var cardPub = card.getAttribute("data-pub") || "all";
-      var showCard = selectedPub === "all" || cardPub === "all" || cardPub === selectedPub;
-
-      card.hidden = !showCard;
-
-      if(showCard){
-        visibleCount++;
-      }
+  function filterEventCards(container,selectedPub){
+    var cards=container.querySelectorAll(".event-card");
+    var visibleCount=0;
+    Array.prototype.forEach.call(cards,function(card){
+      var cardPub=card.getAttribute("data-pub")||"all";
+      var show=selectedPub==="all"||cardPub==="all"||cardPub===selectedPub;
+      card.hidden=!show;
+      if(show)visibleCount++;
     });
-
     return visibleCount;
   }
 
   function updateMonthlyEvents(){
-    var selectedPub = monthlyFilter.value;
-    var visibleCurrent = filterEventCards(currentEvents, selectedPub);
-    var visibleNext = filterEventCards(nextEvents, selectedPub);
+    var selected=monthlyFilter.value;
+    var visibleCurrent=filterEventCards(currentEvents,selected);
+    var visibleUpcoming=filterEventCards(upcomingEvents,selected);
 
-    currentEmpty.hidden = visibleCurrent > 0;
-    if(visibleCurrent === 0){
-      if(currentCount === 0){
-        document.getElementById("current-empty-title").textContent = "Nothing confirmed just yet.";
-        document.getElementById("current-empty-message").textContent = "Keep checking back for upcoming events across our pubs.";
-      } else {
-        document.getElementById("current-empty-title").textContent = "No events found for this pub.";
-        document.getElementById("current-empty-message").textContent = "Try selecting All Pubs or another pub.";
-      }
+    currentEmpty.hidden=visibleCurrent>0;
+    if(visibleCurrent===0){
+      document.getElementById("current-empty-title").textContent=currentCount===0
+        ?"Nothing confirmed for this month just yet."
+        :"No events found for this pub this month.";
+      document.getElementById("current-empty-message").textContent=
+        currentCount===0
+        ?"Keep checking back for upcoming events across our pubs."
+        :"Try selecting All Pubs or another pub.";
     }
 
-    if(nextCount === 0){
-      nextEvents.hidden = true;
-      nextEmpty.hidden = false;
-      document.getElementById("next-empty-title").textContent = "No events announced just yet.";
-      document.getElementById("next-empty-message").textContent = "Check back soon for more news and events.";
-    } else {
-      nextEvents.hidden = visibleNext === 0;
-      nextEmpty.hidden = visibleNext > 0;
-      if(visibleNext === 0){
-        document.getElementById("next-empty-title").textContent = "No upcoming events found for this pub.";
-        document.getElementById("next-empty-message").textContent = "Try selecting All Pubs or another pub.";
-      }
+    if(upcomingCount===0){
+      upcomingEmpty.hidden=false;
+      document.getElementById("upcoming-empty-title").textContent=
+        "No further events announced just yet.";
+      document.getElementById("upcoming-empty-message").textContent=
+        "Check back soon for more news and events.";
+    }else if(visibleUpcoming===0){
+      upcomingEmpty.hidden=false;
+      document.getElementById("upcoming-empty-title").textContent=
+        "No upcoming events found for this pub.";
+      document.getElementById("upcoming-empty-message").textContent=
+        "Try selecting All Pubs or another pub.";
+    }else{
+      upcomingEmpty.hidden=true;
     }
+
+    Array.prototype.forEach.call(upcomingEvents.querySelectorAll(".upcoming-month"),
+      function(group){
+        group.hidden=group.querySelectorAll(".event-card:not([hidden])").length===0;
+      });
   }
 
   function updateWeeklyEvents(){
-    var visibleWeekly = filterEventCards(weeklyEvents, weeklyFilter.value);
-    weeklyEmpty.hidden = visibleWeekly > 0;
+    weeklyEmpty.hidden=filterEventCards(weeklyEvents,weeklyFilter.value)>0;
   }
-
-  monthlyFilter.addEventListener("change", updateMonthlyEvents);
-  weeklyFilter.addEventListener("change", updateWeeklyEvents);
-
+  monthlyFilter.addEventListener("change",updateMonthlyEvents);
+  weeklyFilter.addEventListener("change",updateWeeklyEvents);
   updateMonthlyEvents();
   updateWeeklyEvents();
-
 })();
 </script>
 
