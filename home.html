@@ -243,7 +243,7 @@ header h3{
 ========================= */
 
 .global-notice{
-  background:linear-gradient(135deg,#7f1936,#a72d4d);
+  background:linear-gradient(135deg,#2d5016,#3d6b20);
   color:#fff;
   text-align:center;
   padding:15px 20px;
@@ -571,6 +571,141 @@ section{
   .utility-card{
     min-height:175px;
     padding:24px 18px;
+  }
+}
+
+
+/* =========================
+   JANUARY NEW YEAR FEATURE
+========================= */
+
+.new-year-feature{
+  background:#f4f5f2;
+  padding:30px 20px;
+}
+
+.new-year-feature[hidden]{
+  display:none!important;
+}
+
+.new-year-feature-inner{
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  align-items:stretch;
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+
+.new-year-feature-image{
+  width:100%;
+  height:100%;
+  min-height:300px;
+  object-fit:cover;
+  display:block;
+}
+
+.new-year-feature-content{
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+.new-year-feature-kicker{
+  color:var(--gold);
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+.new-year-feature-content h2{
+  color:var(--green);
+  font-size:clamp(1.7rem,4vw,2.25rem);
+  line-height:1.15;
+  margin:0 0 8px;
+}
+
+.new-year-feature-content h3{
+  font-size:1.12rem;
+  line-height:1.35;
+  margin:0 0 14px;
+  font-weight:600;
+}
+
+.new-year-feature-content p{
+  color:var(--muted);
+  line-height:1.6;
+  margin:0 0 18px;
+}
+
+.new-year-feature-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 16px;
+}
+
+.new-year-feature-button{
+  display:inline-block;
+  background:var(--green);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:700;
+}
+
+.new-year-feature-button:hover{
+  background:var(--green2);
+}
+
+.new-year-feature-link{
+  color:var(--green);
+  font-size:.92rem;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+.new-year-feature-journal{
+  margin-top:17px;
+  font-size:.9rem;
+  color:var(--muted);
+}
+
+.new-year-feature-journal a{
+  color:var(--green);
+  font-weight:700;
+}
+
+@media(max-width:700px){
+  .new-year-feature{
+    padding:24px 16px;
+  }
+
+  .new-year-feature-inner{
+    grid-template-columns:1fr;
+  }
+
+  .new-year-feature-image{
+    height:190px;
+    min-height:190px;
+  }
+
+  .new-year-feature-content{
+    padding:23px 20px 25px;
+  }
+
+  .new-year-feature-actions{
+    align-items:flex-start;
+    flex-direction:column;
   }
 }
 
@@ -1084,15 +1219,14 @@ footer{
 
 <div class="global-notice">
 
-  🎄 Christmas &amp; New Year at Country Inns 🎄
+  Welcome to Country Inns
 
   <span>
-    Celebrate the festive season with great food, drinks
-    and a warm welcome at your local Country Inn.
+    Eight welcoming pubs across the New Forest, ready for your next visit.
   </span>
 
   <span>
-    <strong>We look forward to welcoming you!</strong>
+    <strong>Good food, good company and a warm welcome.</strong>
   </span>
 
 </div>
@@ -1266,6 +1400,87 @@ footer{
 
 
 <!-- =========================
+     JANUARY NEW YEAR FEATURE
+     Visible 1–31 January 2027 (UK time)
+========================= -->
+
+<section
+  class="new-year-feature"
+  id="new-year-feature"
+  aria-labelledby="new-year-feature-title"
+  hidden
+>
+
+  <div class="new-year-feature-inner">
+
+    <img
+      class="new-year-feature-image"
+      src="Country Inns New Year.png"
+      alt="New Year at Country Inns"
+      loading="lazy"
+    >
+
+    <div class="new-year-feature-content">
+
+      <div class="new-year-feature-kicker">
+        A new year with Country Inns
+      </div>
+
+      <h2 id="new-year-feature-title">
+        Make time for a catch-up.
+      </h2>
+
+      <h3>
+        A new year. A familiar welcome.
+      </h3>
+
+      <p>
+        Whether it's lunch with friends, a drink after a winter walk
+        or simply a chance to catch up, there's a Country Inns pub
+        waiting to welcome you. Explore our eight pubs, browse their
+        current menus and find the details you need to plan your visit.
+      </p>
+
+      <div class="new-year-feature-actions">
+
+        <a
+          class="new-year-feature-button"
+          href="discover-pubs.html"
+        >
+          Explore Our Eight Pubs
+        </a>
+
+        <a
+          class="new-year-feature-link"
+          href="chooseyourpub.html"
+        >
+          Browse Menus
+        </a>
+
+        <a
+          class="new-year-feature-link"
+          href="find-us.html"
+        >
+          Find a Pub
+        </a>
+
+      </div>
+
+      <div class="new-year-feature-journal">
+        Looking for ideas and local stories?
+        <a href="https://countryinnsnewforest.blogspot.com/">
+          Visit the Country Inns Journal
+        </a>.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
      WHAT'S ON
 ========================= -->
 
@@ -1291,41 +1506,6 @@ footer{
 
 
     <div class="events-scroll">
-
-
-      <!-- CHRISTMAS & NEW YEAR -->
-
-      <div class="event-card">
-
-        <img
-          src="Country Inns New Year.png
-"
-          alt="New Year at Country Inns"
-          loading="lazy"
-        >
-
-        <div class="event-card-body">
-
-          <h3>
-            New Year 2027 🥂
-          </h3>
-
-          <p>
-            Welcome 2027 with good food, great company and a warm Country Inns welcome.
-            Celebrate the New Year with us at one of our eight pubs.
-            We'd love to see you!
-          </p>
-
-          <a
-            href="booking.html"
-            class="btn"
-          >
-            🥂 Join Us for the New Year
-          </a>
-
-        </div>
-
-      </div>
 
 
       <!-- GIFT VOUCHERS -->
@@ -1576,93 +1756,6 @@ footer{
 
 
 <!-- =========================
-     CHRISTMAS & NEW YEAR ANNOUNCEMENT
-========================= -->
-
-<style>
-
-  .christmas-announcement {
-    background: linear-gradient(145deg, #2d5016, #416b27);
-    color: #ffffff;
-    padding: 25px 22px;
-    margin: 25px 15px;
-    border-radius: 16px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    border: 1px solid rgba(255,255,255,0.18);
-  }
-
-  .christmas-announcement h2 {
-    color: #f5df9b;
-    font-size: 22px;
-    line-height: 1.35;
-    margin: 0 0 18px;
-  }
-
-  .christmas-announcement p {
-    color: #ffffff;
-    font-size: 15px;
-    line-height: 1.65;
-    margin: 0 0 13px;
-  }
-
-  .christmas-announcement .christmas-highlight {
-    color: #f5df9b;
-    font-weight: bold;
-  }
-
-  .christmas-announcement .christmas-ending {
-    margin-bottom: 0;
-  }
-
-  @media (min-width: 600px) {
-    .christmas-announcement {
-      max-width: 700px;
-      margin: 30px auto;
-      padding: 30px 35px;
-    }
-  }
-
-</style>
-
-
-<section class="christmas-announcement">
-
-  <h2>
-    🎄 Christmas &amp; New Year at Country Inns 🎄
-  </h2>
-
-  <p>
-    Christmas is here! Whether you're spending time
-    with family, catching up with friends or simply
-    fancying a good pub meal, we'd love to see you.
-  </p>
-
-  <p>
-    Join us over Christmas, Boxing Day and the New Year
-    for good food, great drinks and a warm welcome.
-  </p>
-
-  <p>
-    And <span class="christmas-highlight">we're serving food all day!</span>
-    No afternoon break, just good food whenever you're
-    ready to eat.
-  </p>
-
-  <p>
-    Planning a visit? Check the festive opening hours
-    for your local pub before setting off.
-  </p>
-
-  <p class="christmas-ending">
-    From everyone at Country Inns, we wish you
-    a very Merry Christmas and a Happy New Year! ❤️
-  </p>
-
-</section>
-
-
-<!-- =========================
      ABOUT
 ========================= -->
 
@@ -1820,6 +1913,105 @@ footer{
 
 <script>
 
+/* =========================
+   JANUARY NEW YEAR FEATURE
+========================= */
+
+/*
+ * Show the New Year feature from 1 to 31 January 2027.
+ * Use Europe/London so the dates follow UK local time,
+ * regardless of the device's own timezone.
+ */
+
+function updateNewYearFeature(){
+
+  const feature =
+    document.getElementById("new-year-feature");
+
+  if(!feature){
+
+    return;
+
+  }
+
+  try{
+
+    const dateParts =
+      new Intl.DateTimeFormat(
+        "en-GB",
+        {
+          timeZone:"Europe/London",
+          year:"numeric",
+          month:"2-digit",
+          day:"2-digit"
+        }
+      ).formatToParts(new Date());
+
+    const dateValues = {};
+
+    dateParts.forEach(function(part){
+
+      if(part.type !== "literal"){
+
+        dateValues[part.type] = part.value;
+
+      }
+
+    });
+
+    const ukToday =
+      dateValues.year
+      + "-"
+      + dateValues.month
+      + "-"
+      + dateValues.day;
+
+    feature.hidden = !(
+      ukToday >= "2027-01-01"
+      &&
+      ukToday <= "2027-01-31"
+    );
+
+  }catch(error){
+
+    /*
+     * If the UK date cannot be determined,
+     * keep the time-limited feature hidden.
+     */
+
+    feature.hidden = true;
+
+    console.log(
+      "New Year feature date check failed:",
+      error
+    );
+
+  }
+
+}
+
+
+/* Check again when the page is restored or revisited. */
+
+window.addEventListener(
+  "pageshow",
+  updateNewYearFeature
+);
+
+document.addEventListener(
+  "visibilitychange",
+  function(){
+
+    if(!document.hidden){
+
+      updateNewYearFeature();
+
+    }
+
+  }
+);
+
+
 /* =========================================================
    COUNTRY INNS PWA
    MAIN JAVASCRIPT
@@ -1841,6 +2033,8 @@ document.addEventListener("DOMContentLoaded", function(){
       new Date().getFullYear();
 
   }
+
+  updateNewYearFeature();
 
   loadJournalPosts();
 
