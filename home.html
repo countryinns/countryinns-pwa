@@ -576,7 +576,7 @@ section{
 
 
 /* =========================
-   JANUARY NEW YEAR FEATURE
+   WINTER AT COUNTRY INNS FEATURE
 ========================= */
 
 .new-year-feature{
@@ -1400,83 +1400,45 @@ footer{
 
 
 <!-- =========================
-     JANUARY NEW YEAR FEATURE
-     Visible 1–31 January 2027 (UK time)
+     WINTER AT COUNTRY INNS
+     Evergreen seasonal feature for January and February
 ========================= -->
 
 <section
   class="new-year-feature"
-  id="new-year-feature"
-  aria-labelledby="new-year-feature-title"
-  hidden
+  id="winter-feature"
+  aria-labelledby="winter-feature-title"
 >
-
   <div class="new-year-feature-inner">
-
     <img
       class="new-year-feature-image"
-      src="Country Inns New Year.png"
-      alt="New Year at Country Inns"
+      src="images/country-inns-logo.png"
+      alt="Country Inns company logo"
       loading="lazy"
     >
-
     <div class="new-year-feature-content">
-
       <div class="new-year-feature-kicker">
-        A new year with Country Inns
+        January &amp; February at Country Inns
       </div>
-
-      <h2 id="new-year-feature-title">
-        Make time for a catch-up.
-      </h2>
-
-      <h3>
-        A new year. A familiar welcome.
-      </h3>
-
+      <h2 id="winter-feature-title">Winter at Country Inns</h2>
+      <h3>Good food, warming drinks and great company.</h3>
       <p>
-        Whether it's lunch with friends, a drink after a winter walk
-        or simply a chance to catch up, there's a Country Inns pub
-        waiting to welcome you. Explore our eight pubs, browse their
-        current menus and find the details you need to plan your visit.
+        Make the most of the winter season with good food, warming drinks
+        and great company. Whether it's a cosy lunch by the fire, a catch-up
+        with friends or a delicious evening meal, there's always a reason
+        to visit your local Country Inn. We look forward to welcoming you!
       </p>
-
       <div class="new-year-feature-actions">
-
-        <a
-          class="new-year-feature-button"
-          href="discover-pubs.html"
-        >
-          Explore Our Eight Pubs
-        </a>
-
-        <a
-          class="new-year-feature-link"
-          href="chooseyourpub.html"
-        >
-          Browse Menus
-        </a>
-
-        <a
-          class="new-year-feature-link"
-          href="find-us.html"
-        >
-          Find a Pub
-        </a>
-
+        <a class="new-year-feature-button" href="discover-pubs.html">Explore Our Eight Pubs</a>
+        <a class="new-year-feature-link" href="chooseyourpub.html">Browse Menus</a>
+        <a class="new-year-feature-link" href="find-us.html">Find a Pub</a>
       </div>
-
       <div class="new-year-feature-journal">
         Looking for ideas and local stories?
-        <a href="https://countryinnsnewforest.blogspot.com/">
-          Visit the Country Inns Journal
-        </a>.
+        <a href="https://countryinnsnewforest.blogspot.com/">Visit the Country Inns Journal</a>.
       </div>
-
     </div>
-
   </div>
-
 </section>
 
 
@@ -1914,102 +1876,10 @@ footer{
 <script>
 
 /* =========================
-   JANUARY NEW YEAR FEATURE
+   SEASONAL FEATURE
 ========================= */
 
-/*
- * Show the New Year feature from 1 to 31 January 2027.
- * Use Europe/London so the dates follow UK local time,
- * regardless of the device's own timezone.
- */
-
-function updateNewYearFeature(){
-
-  const feature =
-    document.getElementById("new-year-feature");
-
-  if(!feature){
-
-    return;
-
-  }
-
-  try{
-
-    const dateParts =
-      new Intl.DateTimeFormat(
-        "en-GB",
-        {
-          timeZone:"Europe/London",
-          year:"numeric",
-          month:"2-digit",
-          day:"2-digit"
-        }
-      ).formatToParts(new Date());
-
-    const dateValues = {};
-
-    dateParts.forEach(function(part){
-
-      if(part.type !== "literal"){
-
-        dateValues[part.type] = part.value;
-
-      }
-
-    });
-
-    const ukToday =
-      dateValues.year
-      + "-"
-      + dateValues.month
-      + "-"
-      + dateValues.day;
-
-    feature.hidden = !(
-      ukToday >= "2027-01-01"
-      &&
-      ukToday <= "2027-01-31"
-    );
-
-  }catch(error){
-
-    /*
-     * If the UK date cannot be determined,
-     * keep the time-limited feature hidden.
-     */
-
-    feature.hidden = true;
-
-    console.log(
-      "New Year feature date check failed:",
-      error
-    );
-
-  }
-
-}
-
-
-/* Check again when the page is restored or revisited. */
-
-window.addEventListener(
-  "pageshow",
-  updateNewYearFeature
-);
-
-document.addEventListener(
-  "visibilitychange",
-  function(){
-
-    if(!document.hidden){
-
-      updateNewYearFeature();
-
-    }
-
-  }
-);
+/* The Winter at Country Inns feature remains visible throughout winter. */
 
 
 /* =========================================================
@@ -2033,8 +1903,6 @@ document.addEventListener("DOMContentLoaded", function(){
       new Date().getFullYear();
 
   }
-
-  updateNewYearFeature();
 
   loadJournalPosts();
 
