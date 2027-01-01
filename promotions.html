@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2d5016">
+  <meta name="description" content="Discover the latest food, drink and seasonal promotions across the eight Country Inns pubs.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
+  <title>Promotions | Country Inns</title>
+
+  <!-- Google Analytics 4 - Country Inns App -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V9LK207TCB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-V9LK207TCB');
+  </script>
+
+  <style>
+    :root {
+      --green: #2d5016;
+      --green2: #3d6b20;
+      --cream: #f6f2e8;
+      --ink: #263026;
+      --muted: #667064;
+      --gold: #b08a45;
+      --card: #fff;
+      --shadow: 0 8px 24px rgba(25,40,20,.10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f5f2;
+      color: var(--ink);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    a, button { touch-action: manipulation; }
+
+    .topbar {
+      background: var(--green);
+      color: #fff;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+
+    .back-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: .9rem;
+      border: 1px solid rgba(255,255,255,.45);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2d5016, #3d6b20);
+      color: #fff;
+      text-align: center;
+      padding: 48px 20px 44px;
+    }
+
+    .hero .eyebrow {
+      font-size: .78rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: .9;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      line-height: 1.08;
+      margin: 12px 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.6;
+      color: rgba(255,255,255,.92);
+    }
+
+    .container {
+      width: min(100% - 32px, 1000px);
+      margin: 0 auto;
+    }
+
+    .intro {
+      padding: 30px 0 18px;
+      text-align: center;
+    }
+
+    .intro h2 {
+      font-size: 1.45rem;
+      margin: 0 0 8px;
+      color: var(--green);
+    }
+
+    .intro p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 auto;
+      max-width: 680px;
+    }
+
+    .pub-filter {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 8px;
+      padding: 13px 15px;
+      background: #fff;
+      border: 1px solid #e2e8dc;
+      border-radius: 12px;
+    }
+
+    .pub-filter label {
+      color: var(--green);
+      font-weight: 700;
+      font-size: .92rem;
+    }
+
+    .pub-filter select {
+      flex: 1;
+      min-width: 190px;
+      max-width: 100%;
+      padding: 11px 38px 11px 12px;
+      border: 1px solid #b9c5b2;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .promotion-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      padding: 12px 0 30px;
+    }
+
+    .promotion-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    @media (hover:hover) and (pointer:fine) {
+      .promotion-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(25,40,20,.16);
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .promotion-card { transition: none; }
+      .promotion-card:hover { transform: none; }
+    }
+
+    .promotion-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #e7e9e3;
+    }
+
+    .promotion-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .promotion-label {
+      display: inline-block;
+      align-self: flex-start;
+      background: #edf2e8;
+      color: var(--green);
+      font-weight: 700;
+      font-size: .82rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .promotion-body h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: var(--green);
+    }
+
+    .promotion-pub {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: .9rem;
+      margin: 0 0 9px;
+    }
+
+    .promotion-body p {
+      margin: 0 0 16px;
+      line-height: 1.55;
+      color: #515b50;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      padding: 11px 15px;
+      border-radius: 10px;
+      margin-top: auto;
+    }
+
+    .btn:hover { background: var(--green2); }
+
+    .empty-note {
+      background: #fff;
+      border: 1px dashed #b9c5b2;
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 12px 0 30px;
+    }
+
+    .empty-note strong {
+      display: block;
+      color: var(--green);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 18px 18px;
+      background: #263a20;
+      color: #fff;
+      font-size: .85rem;
+    }
+
+    footer a { color: #fff; }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a { text-decoration: none; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fff;
+      border-top: 1px solid #e2e6df;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 18px rgba(0,0,0,.08);
+    }
+
+    .bottom-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-decoration: none;
+      color: #667064;
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 3px;
+    }
+
+    .bottom-nav a span:first-child { font-size: 1.2rem; }
+    .bottom-nav a.active { color: var(--green); }
+
+    @media (max-width:650px) {
+      .promotion-list { grid-template-columns: 1fr; }
+      .promotion-card img { height: 205px; }
+      .hero { padding: 40px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <a class="brand" href="home.html">COUNTRY INNS</a>
+    <a class="back-link" href="home.html">← Home</a>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Across all our pubs</div>
+    <h1>Promotions</h1>
+    <p>Discover the latest offers, special deals and seasonal promotions across Country Inns.</p>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Something special at your local</h2>
+      <p>Explore our current promotions across the eight Country Inns pubs. Select a pub to see what's available there.</p>
+    </section>
+
+    <section aria-label="Current promotions">
+      <div class="pub-filter">
+        <label for="pub-filter">Show promotions at:</label>
+        <select id="pub-filter">
+          <option value="all">All Pubs</option>
+          <option value="lamb-inn">The Lamb Inn</option>
+          <option value="fighting-cocks">The Fighting Cocks</option>
+          <option value="bold-forester">The Bold Forester</option>
+          <option value="royal-oak">The Royal Oak</option>
+          <option value="new-forest-inn">The New Forest Inn</option>
+          <option value="trusty-servant">The Trusty Servant</option>
+          <option value="woolpack">The Woolpack</option>
+          <option value="rockingham-arms">The Rockingham Arms</option>
+        </select>
+      </div>
+
+      <div class="promotion-list" id="promotion-list">
+        <!--
+          =====================================================
+          COUNTRY INNS PROMOTION UPDATE INSTRUCTIONS
+          =====================================================
+
+          Add each current promotion as an article inside this
+          promotion-list section.
+
+          Copy this template and replace the details:
+
+          <article class="promotion-card" data-pub="fighting-cocks">
+            <img src="Promotions/your-promotion-image.jpg"
+                 alt="Description of the promotion"
+                 loading="lazy">
+            <div class="promotion-body">
+              <span class="promotion-label">Available until 31 March 2027</span>
+              <h3>Promotion title</h3>
+              <p class="promotion-pub">The Fighting Cocks · Godshill</p>
+              <p>Full description and terms of the promotion.</p>
+              <a class="btn" href="https://example.com">Find Out More</a>
+            </div>
+          </article>
+
+          Use one of these exact data-pub values:
+          lamb-inn
+          fighting-cocks
+          bold-forester
+          royal-oak
+          new-forest-inn
+          trusty-servant
+          woolpack
+          rockingham-arms
+
+          For a promotion available at all eight pubs, use:
+          data-pub="all"
+
+          Do not add accommodation offers here. Those remain
+          on stay-with-us.html.
+
+          =====================================================
+        -->
+      </div>
+
+      <div class="empty-note" id="promotion-empty">
+        <strong id="empty-title">No current promotions announced just yet.</strong>
+        <span id="empty-message">Please check back soon to discover the latest offers across Country Inns.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="home.html">Home</a>
+      <a href="discover-pubs.html">Discover our Pubs</a>
+      <a href="booking.html">Book</a>
+      <a href="https://countryinnsnewforest.blogspot.com/">Journal</a>
+    </div>
+    <p>© <span id="current-year"></span> Country Inns. Proudly serving the New Forest.</p>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="App navigation">
+    <a href="home.html"><span>🏠</span><span>Home</span></a>
+    <a href="discover-pubs.html"><span>🍴</span><span>Pubs</span></a>
+    <a href="booking.html"><span>📅</span><span>Book</span></a>
+    <a href="promotions.html" class="active"><span>🏷️</span><span>Offers</span></a>
+  </nav>
+
+  <script>
+    (function () {
+      var filter = document.getElementById("pub-filter");
+      var list = document.getElementById("promotion-list");
+      var empty = document.getElementById("promotion-empty");
+      var emptyTitle = document.getElementById("empty-title");
+      var emptyMessage = document.getElementById("empty-message");
+
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+
+      // Allow direct links such as promotions.html?pub=fighting-cocks
+      var requestedPub = new URLSearchParams(window.location.search).get("pub");
+      if (requestedPub) {
+        var validPub = Array.prototype.some.call(filter.options, function (option) {
+          return option.value === requestedPub;
+        });
+        if (validPub) filter.value = requestedPub;
+      }
+
+      function updatePromotions() {
+        var selectedPub = filter.value;
+        var cards = list.querySelectorAll(".promotion-card");
+        var visibleCount = 0;
+
+        Array.prototype.forEach.call(cards, function (card) {
+          var cardPub = card.getAttribute("data-pub") || "";
+          var show = selectedPub === "all" || cardPub === "all" || cardPub === selectedPub;
+          card.hidden = !show;
+          if (show) visibleCount++;
+        });
+
+        empty.hidden = visibleCount > 0;
+
+        if (visibleCount === 0 && selectedPub !== "all") {
+          emptyTitle.textContent = "No current promotions at this pub.";
+          emptyMessage.textContent = "Please check back soon for new offers, or choose All Pubs to see promotions elsewhere.";
+        } else if (visibleCount === 0) {
+          emptyTitle.textContent = "No current promotions announced just yet.";
+          emptyMessage.textContent = "Please check back soon to discover the latest offers across Country Inns.";
+        }
+      }
+
+      filter.addEventListener("change", function () {
+        updatePromotions();
+
+        // Keep the address in step with the selected pub.
+        var url = new URL(window.location.href);
+        if (filter.value === "all") {
+          url.searchParams.delete("pub");
+        } else {
+          url.searchParams.set("pub", filter.value);
+        }
+        window.history.replaceState({}, "", url);
+      });
+
+      updatePromotions();
+    })();
+  </script>
+</body>
+</html>
